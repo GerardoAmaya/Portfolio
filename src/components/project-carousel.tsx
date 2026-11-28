@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
 
-export type CarouselSlide = { src: string; alt: string };
+export type CarouselSlide = { src: string; alt: string; animated?: boolean };
 
 const AUTOPLAY_MS = 7000;
 // Las capturas vecinas se asoman achicadas y tenues, y crecen al llegar al centro
@@ -189,6 +189,8 @@ export function ProjectCarousel({ slides, title }: { slides: CarouselSlide[]; ti
               >
                 <Image
                   src={s.src}
+                  // Animada: el optimizador no la toca, así que se pide directa
+                  unoptimized={s.animated}
                   alt={s.alt}
                   fill
                   sizes="(min-width: 1024px) 860px, 88vw"
@@ -267,7 +269,14 @@ export function ProjectCarousel({ slides, title }: { slides: CarouselSlide[]; ti
                       : "border-border/60 opacity-55 hover:opacity-100"
                   )}
                 >
-                  <Image src={s.src} alt="" fill sizes="96px" className="object-cover object-top" />
+                  <Image
+                    src={s.src}
+                    alt=""
+                    fill
+                    sizes="96px"
+                    unoptimized={s.animated}
+                    className="object-cover object-top"
+                  />
                   {active && !reduced ? (
                     // Atada al temporizador del autoplay: pausa y reinicia con él
                     <span
