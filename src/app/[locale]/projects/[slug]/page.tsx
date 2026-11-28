@@ -124,7 +124,11 @@ export default async function ProjectDetailPage({
         {project.gallery?.length ? (
           <ProjectCarousel
             title={i18n.title}
-            slides={project.gallery.map((shot) => ({ src: shot.src, alt: shot.alt[locale] }))}
+            slides={project.gallery.map((shot) => ({
+              src: shot.src,
+              alt: shot.alt[locale],
+              animated: shot.animated,
+            }))}
           />
         ) : (
           <div
