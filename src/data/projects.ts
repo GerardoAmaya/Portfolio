@@ -49,7 +49,7 @@ export const projects: Project[] = [
     categories: ["fullstack", "frontend", "ai"],
     year: "2026",
     updatedAt: "2026-11-28",
-    cover: "/projects/airspace-wear-hero.webp",
+    cover: "/projects/airspace-wear-portada.webp",
     // Las tres primeras son animadas (WebP): se grabaron del sitio en vivo
     gallery: [
       {
@@ -77,28 +77,42 @@ export const projects: Project[] = [
         },
       },
       {
-        src: "/projects/airspace-wear-ai-stylist.webp",
+        src: "/projects/airspace-wear-estilista.webp",
         alt: {
-          es: "El estilista con IA recomienda productos sacados solo del catálogo",
-          en: "The AI stylist recommends products taken only from the catalog",
+          es: "El estilista con IA vive en el robot: recomienda productos del catálogo y cuenta cómo van tus pedidos",
+          en: "The AI stylist lives in the robot: it recommends catalog products and tells you how your orders are doing",
         },
       },
       {
-        src: "/projects/airspace-wear-catalog-light.webp",
+        src: "/projects/airspace-wear-destacados.webp",
         alt: {
-          es: "Catálogo de 78 productos con búsqueda, categorías, filtro por marca y orden, en tema claro",
-          en: "Catalog of 78 products with search, categories, brand filter and sorting, in light theme",
+          es: "Destacados de la temporada: cada par se abre para verlo en 3D",
+          en: "Season highlights: every pair opens to be seen in 3D",
         },
       },
       {
-        src: "/projects/airspace-wear-balls.webp",
+        src: "/projects/airspace-wear-ropa.webp",
         alt: {
-          es: "Cinco balones de Mundiales en una banda que se arrastra",
-          en: "Five World Cup balls on a draggable belt",
+          es: "Ropa para combinar con los pares, también en 3D",
+          en: "Apparel to match the pairs, also in 3D",
         },
       },
       {
-        src: "/projects/airspace-wear-mobile.webp",
+        src: "/projects/airspace-wear-balones.webp",
+        alt: {
+          es: "Los balones oficiales de 5 Mundiales en una banda que se arrastra",
+          en: "The official balls of 5 World Cups on a draggable belt",
+        },
+      },
+      {
+        src: "/projects/airspace-wear-club.webp",
+        alt: {
+          es: "AIRSPACE Club: cuenta para guardar favoritos, seguir pedidos y enterarse primero",
+          en: "AIRSPACE Club: an account to save favorites, track orders and hear first",
+        },
+      },
+      {
+        src: "/projects/airspace-wear-movil.webp",
         alt: {
           es: "En el celular: portada, ficha de producto y Hangar 360°",
           en: "On phones: home, product page and Hangar 360°",
@@ -129,9 +143,9 @@ export const projects: Project[] = [
         problem:
           "Una foto plana no dice cómo se ve un tenis desde atrás, a tamaño real o puesto con el resto del outfit. El reto era una tienda donde el producto se pueda tocar: girarlo, verlo en tu espacio y probártelo, sin que el 3D vuelva lenta la página ni secuestre el scroll, y que funcione igual en un celular modesto.",
         solution:
-          "Fichas de producto en 3D con React Three Fiber: secuencias que corren solas, puntos de interés alcanzables con teclado y modelos que giran al arrastrarlos o con las flechas. Realidad aumentada con model-viewer (WebXR en Android, Quick Look en iOS, a tamaño real). El Hangar 360° viste un avatar animado de Mixamo con el par y la ropa compatible. El estilista con IA (Claude) recomienda solo productos del catálogo, responde en streaming y en tu idioma, y tiene una demo guionada sin conexión. Monorepo con API en NestJS, Prisma y PostgreSQL, y esquemas zod compartidos.",
+          "Fichas de producto en 3D con React Three Fiber: secuencias que corren solas, puntos de interés alcanzables con teclado y modelos que giran al arrastrarlos o con las flechas. Realidad aumentada con model-viewer (WebXR en Android, Quick Look en iOS, a tamaño real). El Hangar 360° viste un avatar animado de Mixamo con el par y la ropa compatible. El estilista con IA (Claude) vive en un robot flotante: recomienda solo productos del catálogo, cuenta cómo van tus pedidos, responde en tu idioma y tiene una demo guionada sin conexión. Monorepo con API en NestJS, Prisma y PostgreSQL.",
         outcome:
-          "En línea en Vercel: catálogo de 78 productos con búsqueda, filtros, orden y carrito local; inicio de sesión con Google (Better Auth) y sesiones en Postgres verificadas por la API. Todo en español e inglés, con tema claro y oscuro sin destello al cargar. El movimiento respeta «reducir movimiento» y tiene un modo ligero para equipos modestos. Los modelos 3D pasan por un pipeline propio (gltf-transform, meshoptimizer) y cada recurso de terceros está acreditado con su licencia.",
+          "En línea en Vercel: catálogo de 81 productos (sneakers, tacos, ropa y balones) con búsqueda, filtros, orden y carrito; inicio de sesión con Google (Better Auth) y sesiones en Postgres verificadas por la API. Todo en español e inglés, con tema claro y oscuro sin destello al cargar. El movimiento respeta «reducir movimiento» y tiene un modo ligero para equipos modestos. Los modelos 3D pasan por un pipeline propio (gltf-transform, meshoptimizer) y cada recurso de terceros está acreditado con su licencia.",
       },
       en: {
         title: "AIRSPACE Wear",
@@ -141,9 +155,9 @@ export const projects: Project[] = [
         problem:
           "A flat photo can't tell you how a sneaker looks from behind, at real size or with the rest of your outfit. The challenge was a store where the product can be handled: turned, seen in your space and tried on, without 3D slowing the page down or hijacking the scroll, and working just as well on a modest phone.",
         solution:
-          "3D product pages with React Three Fiber: cinematic sequences that play on their own, hotspots you can reach by keyboard and models you turn by dragging or with the arrow keys. AR with model-viewer (WebXR on Android, Quick Look on iOS, at real size). Hangar 360° dresses an animated Mixamo avatar in the pair and compatible apparel. The AI stylist (Claude) recommends catalog products only, streams its answer in your language and has a scripted demo offline. A monorepo with a NestJS, Prisma and PostgreSQL API and shared zod schemas.",
+          "3D product pages with React Three Fiber: cinematic sequences that play on their own, hotspots you can reach by keyboard and models you turn by dragging or with the arrow keys. AR with model-viewer (WebXR on Android, Quick Look on iOS, at real size). Hangar 360° dresses an animated Mixamo avatar in the pair and compatible apparel. The AI stylist (Claude) lives in a floating robot: it recommends catalog products only, tells you how your orders are doing, answers in your language and has a scripted demo offline. A monorepo with a NestJS, Prisma and PostgreSQL API.",
         outcome:
-          "Live on Vercel: a catalog of 78 products with search, filters, sorting and a local cart; Google sign-in (Better Auth) with sessions stored in Postgres and verified by the API. Everything in Spanish and English, with light and dark themes and no flash on load. Motion respects reduced-motion settings and has a lite mode for modest devices. 3D models go through a custom pipeline (gltf-transform, meshoptimizer) and every third-party asset is credited with its license.",
+          "Live on Vercel: a catalog of 81 products (sneakers, cleats, apparel and balls) with search, filters, sorting and a cart; Google sign-in (Better Auth) with sessions stored in Postgres and verified by the API. Everything in Spanish and English, with light and dark themes and no flash on load. Motion respects reduced-motion settings and has a lite mode for modest devices. 3D models go through a custom pipeline (gltf-transform, meshoptimizer) and every third-party asset is credited with its license.",
       },
     },
   },
