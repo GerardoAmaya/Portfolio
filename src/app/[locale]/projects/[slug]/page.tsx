@@ -129,6 +129,7 @@ export default async function ProjectDetailPage({
               src: shot.src,
               alt: shot.alt[locale],
               animated: shot.animated,
+              video: shot.video,
             }))}
           />
         ) : (

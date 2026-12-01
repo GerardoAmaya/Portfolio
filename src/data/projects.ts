@@ -43,7 +43,13 @@ export type Project = {
    * de la portada en esa página; la portada sigue en las tarjetas.
    */
   /** `animated`: WebP o GIF animado; se sirve tal cual, sin pasar por el optimizador */
-  gallery?: { src: string; alt: Record<Locale, string>; animated?: boolean }[];
+  gallery?: {
+    src: string;
+    alt: Record<Locale, string>;
+    animated?: boolean;
+    /** Video MP4 de la diapositiva; `src` es entonces su póster */
+    video?: string;
+  }[];
   featured?: boolean;
   i18n: Record<
     Locale,
@@ -71,27 +77,27 @@ export const projects: Project[] = [
     year: "2026",
     updatedAt: "2026-11-28",
     cover: "/projects/airspace-wear-portada.webp",
-    // Las tres primeras son animadas (WebP): se grabaron del sitio en vivo
+    // Las tres primeras son videos grabados del sitio en vivo, a 30 fps
     gallery: [
       {
-        src: "/projects/airspace-wear-home.webp",
-        animated: true,
+        src: "/projects/airspace-wear-home-poster.webp",
+        video: "/projects/airspace-wear-home.mp4",
         alt: {
           es: "La portada: el Jordan 4 Travis Scott en 3D, con su secuencia cinematográfica",
           en: "The home page: the Jordan 4 Travis Scott in 3D, with its cinematic sequence",
         },
       },
       {
-        src: "/projects/airspace-wear-producto-3d.webp",
-        animated: true,
+        src: "/projects/airspace-wear-producto-3d-poster.webp",
+        video: "/projects/airspace-wear-producto-3d.mp4",
         alt: {
           es: "Ficha de producto: el modelo 3D gira en su plataforma al arrastrarlo",
           en: "Product page: the 3D model turns on its platform as you drag it",
         },
       },
       {
-        src: "/projects/airspace-wear-hangar.webp",
-        animated: true,
+        src: "/projects/airspace-wear-hangar-poster.webp",
+        video: "/projects/airspace-wear-hangar.mp4",
         alt: {
           es: "Hangar 360°: un avatar animado se prueba el par y la ropa que elijas",
           en: "Hangar 360°: an animated avatar tries on the pair and apparel you pick",
@@ -190,24 +196,24 @@ export const projects: Project[] = [
     cover: "/projects/bosque-alto-portada.webp",
     gallery: [
       {
-        src: "/projects/bosque-alto-calle.webp",
-        animated: true,
+        src: "/projects/bosque-alto-calle-poster.webp",
+        video: "/projects/bosque-alto-calle.mp4",
         alt: {
           es: "La portada: intro aérea y la calle del residencial en movimiento, con sus tres modelos",
           en: "The home page: an aerial intro and the residential street in motion, with its three models",
         },
       },
       {
-        src: "/projects/bosque-alto-entrar.webp",
-        animated: true,
+        src: "/projects/bosque-alto-entrar-poster.webp",
+        video: "/projects/bosque-alto-entrar.mp4",
         alt: {
           es: "Al tocar una casa la cámara vuela hacia ella, el techo se levanta y la maqueta 3D toma el control",
           en: "Tapping a house flies the camera to it, the roof lifts and the 3D model takes over",
         },
       },
       {
-        src: "/projects/bosque-alto-pisos.webp",
-        animated: true,
+        src: "/projects/bosque-alto-pisos-poster.webp",
+        video: "/projects/bosque-alto-pisos.mp4",
         alt: {
           es: "Dos plantas de verdad: en la Maquilishuat la planta alta se levanta para mostrar la baja",
           en: "Two real floors: in the Maquilishuat the upper floor lifts to show the one below",
@@ -221,16 +227,16 @@ export const projects: Project[] = [
         },
       },
       {
-        src: "/projects/bosque-alto-modelos.webp",
-        animated: true,
+        src: "/projects/bosque-alto-modelos-poster.webp",
+        video: "/projects/bosque-alto-modelos.mp4",
         alt: {
           es: "Landing en 3D en vivo: las maquetas giran y se arrastran",
           en: "Live 3D landing: the models turn and can be dragged",
         },
       },
       {
-        src: "/projects/bosque-alto-disponibilidad.webp",
-        animated: true,
+        src: "/projects/bosque-alto-disponibilidad-poster.webp",
+        video: "/projects/bosque-alto-disponibilidad.mp4",
         alt: {
           es: "Las 48 casas se levantan con el scroll, coloreadas según su disponibilidad",
           en: "The 48 houses rise with the scroll, colored by availability",
