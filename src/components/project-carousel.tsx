@@ -14,7 +14,11 @@ import {
 } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
 
-export type CarouselSlide = { src: string; alt: string; animated?: boolean };
+/**
+ * Una diapositiva. Con `video`, `src` es su póster (primer cuadro): se ve antes
+ * de que cargue el video y sirve de miniatura.
+ */
+export type CarouselSlide = { src: string; alt: string; animated?: boolean; video?: string };
 
 const AUTOPLAY_MS = 7000;
 // Las capturas vecinas se asoman achicadas y tenues, y crecen al llegar al centro
@@ -46,6 +50,22 @@ export function ProjectCarousel({ slides, title }: { slides: CarouselSlide[]; ti
 
   const [api, setApi] = React.useState<CarouselApi>();
   const [selected, setSelected] = React.useState(0);
+  const videoRefs = React.useRef<(HTMLVideoElement | null)[]>([]);
+
+  // Solo corre el video de la diapositiva activa: ocho videos a la vez serían
+  // CPU y batería gastadas en lo que nadie está mirando. Con "reducir
+  // movimiento" no arrancan solos; se ve el póster y el control para darle play.
+  React.useEffect(() => {
+    videoRefs.current.forEach((video, i) => {
+      if (!video) return;
+      if (i === selected && !reduced) {
+        video.currentTime = 0;
+        void video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, [selected, reduced]);
   // Cada vuelta del temporizador tiene su clave: así la barra arranca de cero
   const [timer, setTimer] = React.useState<{ key: number; ms: number; paused: boolean }>({
     key: 0,
@@ -187,21 +207,40 @@ export function ProjectCarousel({ slides, title }: { slides: CarouselSlide[]; ti
                 }}
                 className="border-border/60 bg-muted relative aspect-video w-full overflow-hidden rounded-2xl border shadow-sm will-change-transform"
               >
-                <Image
-                  src={s.src}
-                  // Animada: el optimizador no la toca, así que se pide directa
-                  unoptimized={s.animated}
-                  alt={s.alt}
-                  fill
-                  sizes="(min-width: 1024px) 860px, 88vw"
-                  className={cn(
-                    "object-contain select-none",
-                    i === selected && multiple && !reduced && "carousel-kenburns"
-                  )}
-                  draggable={false}
-                  priority={i === 0}
-                  loading={i === 0 ? undefined : "eager"}
-                />
+                {s.video ? (
+                  <video
+                    ref={(el) => {
+                      videoRefs.current[i] = el;
+                    }}
+                    src={s.video}
+                    poster={s.src}
+                    aria-label={s.alt}
+                    muted
+                    loop
+                    playsInline
+                    // La primera se pide entera; las demás solo sus datos hasta
+                    // que les toque, para no bajar varios MB de golpe
+                    preload={i === 0 ? "auto" : "metadata"}
+                    controls={reduced}
+                    className="absolute inset-0 size-full object-contain"
+                  />
+                ) : (
+                  <Image
+                    src={s.src}
+                    // Animada: el optimizador no la toca, así que se pide directa
+                    unoptimized={s.animated}
+                    alt={s.alt}
+                    fill
+                    sizes="(min-width: 1024px) 860px, 88vw"
+                    className={cn(
+                      "object-contain select-none",
+                      i === selected && multiple && !reduced && "carousel-kenburns"
+                    )}
+                    draggable={false}
+                    priority={i === 0}
+                    loading={i === 0 ? undefined : "eager"}
+                  />
+                )}
               </div>
             </CarouselItem>
           ))}
