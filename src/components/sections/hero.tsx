@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ArrowRight, Download, Sparkles } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
@@ -25,15 +25,7 @@ export function Hero() {
 
       <div className="container-app relative pt-20 pb-20 sm:pt-28 md:pt-36 md:pb-28">
         <div className="animate-enter mx-auto flex max-w-5xl flex-col items-center text-center">
-          <span className="border-border bg-background/60 text-muted-foreground inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium backdrop-blur">
-            <span className="relative flex size-2">
-              <span className="bg-primary/60 absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" />
-              <span className="bg-primary relative inline-flex size-2 rounded-full" />
-            </span>
-            {t("eyebrow")}
-          </span>
-
-          <h1 className="mt-6 text-4xl font-bold tracking-tight text-balance sm:text-5xl md:text-6xl lg:text-7xl">
+          <h1 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl md:text-6xl lg:text-7xl">
             <Words text={t("titleLead")} start={0} />{" "}
             <span className="word-in" style={{ "--i": lead } as React.CSSProperties}>
               <span className="gradient-text gradient-flow">{t("titleHighlight")}</span>
@@ -66,10 +58,6 @@ export function Hero() {
           <Stat label={t("stats.yearsLabel")} value={t("stats.yearsValue")} />
           <Stat label={t("stats.projectsLabel")} value={t("stats.projectsValue")} />
           <Stat label={t("stats.stackLabel")} value={t("stats.stackValue")} small />
-        </div>
-
-        <div className="text-muted-foreground/60 mt-12 flex justify-center">
-          <Sparkles className="size-4" />
         </div>
       </div>
     </section>
