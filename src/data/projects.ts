@@ -183,6 +183,117 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "bosque-alto",
+    categories: ["fullstack", "frontend", "ai"],
+    year: "2026",
+    updatedAt: "2026-11-30",
+    cover: "/projects/bosque-alto-portada.webp",
+    gallery: [
+      {
+        src: "/projects/bosque-alto-calle.webp",
+        animated: true,
+        alt: {
+          es: "La portada: intro aérea y la calle del residencial en movimiento, con sus tres modelos",
+          en: "The home page: an aerial intro and the residential street in motion, with its three models",
+        },
+      },
+      {
+        src: "/projects/bosque-alto-entrar.webp",
+        animated: true,
+        alt: {
+          es: "Al tocar una casa la cámara vuela hacia ella, el techo se levanta y la maqueta 3D toma el control",
+          en: "Tapping a house flies the camera to it, the roof lifts and the 3D model takes over",
+        },
+      },
+      {
+        src: "/projects/bosque-alto-pisos.webp",
+        animated: true,
+        alt: {
+          es: "Dos plantas de verdad: en la Maquilishuat la planta alta se levanta para mostrar la baja",
+          en: "Two real floors: in the Maquilishuat the upper floor lifts to show the one below",
+        },
+      },
+      {
+        src: "/projects/bosque-alto-plano.webp",
+        alt: {
+          es: "Plano 2D con las dos plantas lado a lado y sus medidas",
+          en: "2D floor plan with both floors side by side and their measurements",
+        },
+      },
+      {
+        src: "/projects/bosque-alto-modelos.webp",
+        animated: true,
+        alt: {
+          es: "Landing en 3D en vivo: las maquetas giran y se arrastran",
+          en: "Live 3D landing: the models turn and can be dragged",
+        },
+      },
+      {
+        src: "/projects/bosque-alto-disponibilidad.webp",
+        animated: true,
+        alt: {
+          es: "Las 48 casas se levantan con el scroll, coloreadas según su disponibilidad",
+          en: "The 48 houses rise with the scroll, colored by availability",
+        },
+      },
+      {
+        src: "/projects/bosque-alto-asesor.webp",
+        alt: {
+          es: "Asesor IA: con tu ingreso y tu prima calcula qué casas te alcanzan y cuánto pagarías al mes",
+          en: "AI advisor: from your income and down payment it works out which houses you can afford and the monthly payment",
+        },
+      },
+      {
+        src: "/projects/bosque-alto-movil.webp",
+        alt: {
+          es: "En el celular: portada, visor con hoja deslizable y modelos",
+          en: "On phones: home, viewer with a bottom sheet and models",
+        },
+      },
+    ],
+    stack: [
+      "Next.js",
+      "React Three Fiber",
+      "three.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "GSAP",
+      "Claude AI",
+      "Blender",
+      "zustand",
+      "Vercel",
+    ],
+    repoUrl: "https://github.com/GerardoAmaya/bosque-inmobiliaria",
+    liveUrl: "https://bosque-inmobiliaria.vercel.app",
+    featured: true,
+    i18n: {
+      es: {
+        title: "Bosque Alto",
+        tagline:
+          "Sitio de venta para un residencial de casas en Santa Tecla: una calle fotorrealista en movimiento, maquetas 3D que se recorren espacio por espacio y un asesor con IA que calcula qué casa puedes pagar.",
+        role: "Fullstack Developer · 3D Web · AI Engineering",
+        problem:
+          "Vender casas que todavía no existen: quien compra necesita verlas, recorrerlas y saber si le alcanza, y un render fijo no responde ninguna de esas preguntas. Proyecto de portafolio: la marca, el inventario y los precios son ficticios.",
+        solution:
+          "Next.js 16 con three.js, React Three Fiber y drei. Al tocar una casa, la cámara vuela hacia ella, el techo se levanta y el último cuadro del video coincide con la maqueta 3D, que toma el control sin cortes; las maquetas y sus shaders se preparan antes del clic. La calle, la intro y los vuelos se renderizan con Blender por script. El asesor usa Claude con herramientas deterministas: busca casas y calcula la cuota y la capacidad de compra según tu salario y tu prima, con streaming, límite de uso y verificación de origen.",
+        outcome:
+          "En línea en Vercel, en español e inglés. Dos plantas de verdad con plano 2D acotado, una landing 3D en vivo donde las 48 casas se levantan con el scroll según su disponibilidad, y una versión pensada para celular: calle en banda tocable, vuelo de entrada en video vertical y visor con hoja deslizable. Videos y maquetas se descargan por etapas para no trabarse con datos móviles, y pruebas de punta a punta en Chrome cubren transiciones, plantas e idioma.",
+      },
+      en: {
+        title: "Bosque Alto",
+        tagline:
+          "Sales site for a residential development in Santa Tecla: a photorealistic street in motion, 3D models you walk through room by room and an AI advisor that works out which house you can afford.",
+        role: "Fullstack Developer · 3D Web · AI Engineering",
+        problem:
+          "Selling houses that don't exist yet: buyers need to see them, walk through them and know whether they can afford them, and a still render answers none of that. Portfolio project: the brand, inventory and prices are fictional.",
+        solution:
+          "Next.js 16 with three.js, React Three Fiber and drei. Tapping a house flies the camera to it, lifts the roof, and the last video frame matches the 3D model, which takes over seamlessly; models and their shaders are prepared before the click. The street, intro and flights are rendered with Blender by script. The advisor uses Claude with deterministic tools: it finds houses and computes the monthly payment and purchasing power from your salary and down payment, with streaming, rate limiting and origin checks.",
+        outcome:
+          "Live on Vercel, in Spanish and English. Two real floors with a dimensioned 2D plan, a live 3D landing where the 48 houses rise with the scroll by availability, and a phone-first version: a tappable street strip, a vertical entry-flight video and a viewer with a bottom sheet. Videos and models download in stages to avoid stalling on mobile data, and end-to-end Chrome tests cover transitions, floors and language.",
+      },
+    },
+  },
+  {
     slug: "smart-report-ia",
     categories: ["ai", "fullstack"],
     year: "2026",
