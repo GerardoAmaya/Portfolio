@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { resumeUrl } from "@/lib/site";
-import { CountUp } from "@/components/count-up";
+import { TerminalStat } from "@/components/terminal-stat";
 
 export function Hero() {
   const t = useTranslations("Home");
@@ -52,12 +52,28 @@ export function Hero() {
         </div>
 
         <div
-          className="animate-enter mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-3"
+          className="animate-enter mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4"
           style={{ "--enter-delay": "0.15s" } as React.CSSProperties}
         >
-          <Stat label={t("stats.yearsLabel")} value={t("stats.yearsValue")} />
-          <Stat label={t("stats.projectsLabel")} value={t("stats.projectsValue")} />
-          <Stat label={t("stats.stackLabel")} value={t("stats.stackValue")} small />
+          <TerminalStat
+            command="echo $YEARS_CODING"
+            label={t("stats.yearsLabel")}
+            value={t("stats.yearsValue")}
+          />
+          <TerminalStat
+            command="ls projects | wc -l"
+            label={t("stats.projectsLabel")}
+            value={t("stats.projectsValue")}
+            delay={250}
+          />
+          <TerminalStat
+            command="cat stack.txt"
+            label={t("stats.stackLabel")}
+            value={t("stats.stackValue")}
+            small
+            delay={500}
+            className="col-span-2 sm:col-span-1"
+          />
         </div>
       </div>
     </section>
@@ -77,21 +93,4 @@ function Words({ text, start, caret }: { text: string; start: number; caret?: bo
       {i < words.length - 1 ? " " : null}
     </React.Fragment>
   ));
-}
-
-function Stat({ label, value, small }: { label: string; value: string; small?: boolean }) {
-  return (
-    <div className="border-border/60 bg-card/40 rounded-xl border p-4 text-center backdrop-blur">
-      <p
-        className={
-          small
-            ? "text-foreground text-sm font-medium"
-            : "text-foreground font-mono text-2xl font-semibold"
-        }
-      >
-        <CountUp value={value} />
-      </p>
-      <p className="text-muted-foreground mt-1 text-xs tracking-wide uppercase">{label}</p>
-    </div>
-  );
 }

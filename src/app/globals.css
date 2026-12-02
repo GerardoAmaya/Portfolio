@@ -717,3 +717,14 @@ html.nav-morph .page-enter {
     opacity: 1;
   }
 }
+
+/* Cursor de las tarjetas de terminal (components/terminal-stat) */
+.terminal-caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: var(--primary);
+  animation: caret-blink 0.9s steps(1) infinite;
+}
