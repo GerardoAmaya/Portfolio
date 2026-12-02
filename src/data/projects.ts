@@ -830,7 +830,7 @@ export const projects: Project[] = [
     featured: true,
     i18n: {
       es: {
-        title: "DocuFlow",
+        title: "DocuFlow OCR",
         tagline:
           "Convierte facturas escaneadas en datos contables verificables: OCR, extracción con LLM y revisión humana con la confianza de cada campo medida, no supuesta.",
         role: "Fullstack Developer · AI Engineering",
@@ -842,7 +842,7 @@ export const projects: Project[] = [
           "Medido sobre 120 campos con etiquetas de referencia: 93.3% de exactitud cuando el sistema responde y apenas 1.7% de fallos silenciosos, a un costo de 0.0045 USD por documento. Ante documentos ilegibles se abstiene en lugar de inventar, y lo que no resuelve queda en la cola de revisión. Demo pública en Vercel, sin registro y en español e inglés, con 12 facturas ya procesadas; la API corre en una máquina e2-micro de Google Cloud.",
       },
       en: {
-        title: "DocuFlow",
+        title: "DocuFlow OCR",
         tagline:
           "Turns scanned invoices into verifiable accounting data: OCR, LLM extraction and human review with per-field confidence measured, not assumed.",
         role: "Fullstack Developer · AI Engineering",
