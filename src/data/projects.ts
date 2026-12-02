@@ -239,9 +239,9 @@ export const projects: Project[] = [
     slug: "airspace-wear",
     categories: ["fullstack", "frontend", "ai"],
     year: "2026",
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-02",
     cover: "/projects/airspace-wear-portada.webp",
-    // Las tres primeras son videos grabados del sitio en vivo, a 30 fps
+    // Las tres primeras son videos grabados del sitio en vivo, a 30 fps; el carrito, captura del sitio en vivo
     gallery: [
       {
         src: "/projects/airspace-wear-home-poster.webp",
@@ -265,6 +265,13 @@ export const projects: Project[] = [
         alt: {
           es: "Hangar 360°: un avatar animado se prueba el par y la ropa que elijas",
           en: "Hangar 360°: an animated avatar tries on the pair and apparel you pick",
+        },
+      },
+      {
+        src: "/projects/airspace-wear-carrito-stripe.webp",
+        alt: {
+          es: "El carrito con la tarjeta de prueba de Stripe lista para copiar: se paga con Stripe Checkout en modo de prueba",
+          en: "The cart with the Stripe test card ready to copy: payment runs through Stripe Checkout in test mode",
         },
       },
       {
@@ -319,6 +326,7 @@ export const projects: Project[] = [
       "PostgreSQL",
       "Claude AI",
       "Better Auth",
+      "Stripe",
       "GSAP",
       "Vercel",
     ],
@@ -329,26 +337,72 @@ export const projects: Project[] = [
       es: {
         title: "AIRSPACE Wear",
         tagline:
-          "Tienda multimarca de tenis, ropa y balones construida alrededor del 3D: giras cada producto, lo pones en tu cuarto con realidad aumentada, vistes un avatar 360° y le preguntas a un estilista con IA.",
+          "Tienda multimarca de tenis, ropa y balones construida alrededor del 3D: giras cada producto, lo pones en tu cuarto con realidad aumentada, vistes un avatar 360°, le preguntas a un estilista con IA y pagas con Stripe.",
         role: "Fullstack Software AI Engineer · 3D Web",
         problem:
           "Una foto plana no dice cómo se ve un tenis desde atrás, a tamaño real o puesto con el resto del outfit. El reto era una tienda donde el producto se pueda tocar: girarlo, verlo en tu espacio y probártelo, sin que el 3D vuelva lenta la página ni secuestre el scroll, y que funcione igual en un celular modesto.",
         solution:
-          "Fichas de producto en 3D con React Three Fiber: secuencias que corren solas, puntos de interés alcanzables con teclado y modelos que giran al arrastrarlos o con las flechas. Realidad aumentada con model-viewer (WebXR en Android, Quick Look en iOS, a tamaño real). El Hangar 360° viste un avatar animado de Mixamo con el par y la ropa compatible. El estilista con IA (Claude) vive en un robot flotante: recomienda solo productos del catálogo, cuenta cómo van tus pedidos, responde en tu idioma y tiene una demo guionada sin conexión. Monorepo con API en NestJS, Prisma y PostgreSQL.",
+          "Fichas de producto en 3D con React Three Fiber: secuencias que corren solas, puntos de interés alcanzables con teclado y modelos que giran al arrastrarlos o con las flechas. Realidad aumentada con model-viewer (WebXR en Android, Quick Look en iOS, a tamaño real). El Hangar 360° viste un avatar animado de Mixamo con el par y la ropa compatible. Compra completa con Stripe Checkout en modo de prueba: el navegador solo manda producto, talla y cantidad; la API pone cada precio desde la base de datos, crea el pedido y la sesión de Stripe, y un webhook firmado lo marca como pagado, sin cobrar dos veces. Cada pedido tiene número de rastreo y una línea de tiempo de 5 pasos en «Mis pedidos», y solo su dueño puede leerlo. El estilista con IA (Claude) vive en un robot flotante: recomienda solo productos del catálogo, te cuenta cómo van tus pedidos si iniciaste sesión, responde en tu idioma y tiene una demo guionada sin conexión. Monorepo con API en NestJS, Prisma y PostgreSQL y contratos zod compartidos.",
         outcome:
-          "En línea en Vercel: catálogo de 81 productos (sneakers, tacos, ropa y balones) con búsqueda, filtros, orden y carrito; inicio de sesión con Google (Better Auth) y sesiones en Postgres verificadas por la API. Todo en español e inglés, con tema claro y oscuro sin destello al cargar. El movimiento respeta «reducir movimiento» y tiene un modo ligero para equipos modestos. Los modelos 3D pasan por un pipeline propio (gltf-transform, meshoptimizer) y cada recurso de terceros está acreditado con su licencia.",
+          "En línea en Vercel: catálogo de 81 productos (sneakers, tacos, ropa y balones) con búsqueda, filtros, orden y carrito; inicio de sesión con Google (Better Auth) y pago con la tarjeta de prueba 4242 de Stripe, que el carrito muestra lista para copiar. No se cobra dinero real: la API rechaza llaves de producción. Pasó una revisión de seguridad contra el OWASP Top 10 y el OWASP API Security Top 10: Content Security Policy, CORS solo para la web, límites por IP y por usuario, y pruebas de regresión para precios alterados, la firma del webhook y la idempotencia. Todo en español e inglés, con tema claro y oscuro sin destello al cargar. El movimiento respeta «reducir movimiento» y tiene un modo ligero para equipos modestos. Los modelos 3D pasan por un pipeline propio (gltf-transform, meshoptimizer) y cada recurso de terceros está acreditado con su licencia.",
       },
       en: {
         title: "AIRSPACE Wear",
         tagline:
-          "A multi-brand store for sneakers, apparel and soccer balls, built around 3D: turn every product in your hand, place it in your room with AR, dress a 360° avatar and ask an AI stylist what to wear.",
+          "A multi-brand store for sneakers, apparel and soccer balls, built around 3D: turn every product in your hand, place it in your room with AR, dress a 360° avatar, ask an AI stylist what to wear and pay with Stripe.",
         role: "Fullstack Software AI Engineer · 3D Web",
         problem:
           "A flat photo can't tell you how a sneaker looks from behind, at real size or with the rest of your outfit. The challenge was a store where the product can be handled: turned, seen in your space and tried on, without 3D slowing the page down or hijacking the scroll, and working just as well on a modest phone.",
         solution:
-          "3D product pages with React Three Fiber: cinematic sequences that play on their own, hotspots you can reach by keyboard and models you turn by dragging or with the arrow keys. AR with model-viewer (WebXR on Android, Quick Look on iOS, at real size). Hangar 360° dresses an animated Mixamo avatar in the pair and compatible apparel. The AI stylist (Claude) lives in a floating robot: it recommends catalog products only, tells you how your orders are doing, answers in your language and has a scripted demo offline. A monorepo with a NestJS, Prisma and PostgreSQL API.",
+          '3D product pages with React Three Fiber: cinematic sequences that play on their own, hotspots you can reach by keyboard and models you turn by dragging or with the arrow keys. AR with model-viewer (WebXR on Android, Quick Look on iOS, at real size). Hangar 360° dresses an animated Mixamo avatar in the pair and compatible apparel. A full purchase with Stripe Checkout in test mode: the browser only sends product, size and quantity; the API prices every line from the database, creates the order and the Stripe session, and a signed webhook marks it paid, never charging twice. Every order gets a tracking number and a 5-step timeline in "My orders", and only its owner can read it. The AI stylist (Claude) lives in a floating robot: it recommends catalog products only, tells you how your orders are doing when you are signed in, answers in your language and has a scripted demo offline. A monorepo with a NestJS, Prisma and PostgreSQL API and shared zod contracts.',
         outcome:
-          "Live on Vercel: a catalog of 81 products (sneakers, cleats, apparel and balls) with search, filters, sorting and a cart; Google sign-in (Better Auth) with sessions stored in Postgres and verified by the API. Everything in Spanish and English, with light and dark themes and no flash on load. Motion respects reduced-motion settings and has a lite mode for modest devices. 3D models go through a custom pipeline (gltf-transform, meshoptimizer) and every third-party asset is credited with its license.",
+          "Live on Vercel: a catalog of 81 products (sneakers, cleats, apparel and balls) with search, filters, sorting and a cart; Google sign-in (Better Auth) and payment with Stripe's 4242 test card, which the cart shows ready to copy. No real money moves: the API refuses live keys. It passed a security review against the OWASP Top 10 and the OWASP API Security Top 10: a Content Security Policy, CORS limited to the web, per-IP and per-user rate limits, and regression tests for tampered prices, the webhook signature and idempotency. Everything in Spanish and English, with light and dark themes and no flash on load. Motion respects reduced-motion settings and has a lite mode for modest devices. 3D models go through a custom pipeline (gltf-transform, meshoptimizer) and every third-party asset is credited with its license.",
+      },
+    },
+    brief: {
+      es: {
+        problem:
+          "Una foto plana no dice cómo se ve un tenis desde atrás, a tamaño real o puesto con el resto del outfit.",
+        solution: {
+          lead: "Una tienda completa construida alrededor del 3D: giras el producto, lo pones en tu cuarto, vistes un avatar y pagas con Stripe.",
+          points: [
+            "Fichas 3D con React Three Fiber y realidad aumentada a tamaño real.",
+            "Stripe Checkout en modo de prueba: los precios salen solo de la base de datos.",
+            "Webhook firmado e idempotente; cada pedido con rastreo de **5** pasos.",
+            "Estilista con IA (Claude) que recomienda del catálogo y sigue tus pedidos.",
+          ],
+        },
+        outcome: {
+          lead: "En línea en Vercel, en español e inglés, con tema claro y oscuro y un modo ligero para equipos modestos.",
+          points: [
+            "Catálogo de **81** productos con búsqueda, filtros, carrito y login con Google.",
+            "Pago con la tarjeta de prueba **4242** de Stripe: no se cobra dinero real.",
+            "Revisión de seguridad contra el **OWASP Top 10**, con pruebas de regresión.",
+            "Modelos 3D optimizados con un pipeline propio y licencias acreditadas.",
+          ],
+        },
+      },
+      en: {
+        problem:
+          "A flat photo can't tell you how a sneaker looks from behind, at real size or with the rest of your outfit.",
+        solution: {
+          lead: "A full store built around 3D: turn the product, place it in your room, dress an avatar and pay with Stripe.",
+          points: [
+            "3D product pages with React Three Fiber and real-size AR.",
+            "Stripe Checkout in test mode: prices come from the database only.",
+            "Signed, idempotent webhook; every order gets **5**-step tracking.",
+            "An AI stylist (Claude) that recommends from the catalog and follows your orders.",
+          ],
+        },
+        outcome: {
+          lead: "Live on Vercel, in Spanish and English, with light and dark themes and a lite mode for modest devices.",
+          points: [
+            "A catalog of **81** products with search, filters, a cart and Google sign-in.",
+            "Payment with Stripe's **4242** test card: no real money moves.",
+            "Security review against the **OWASP Top 10**, with regression tests.",
+            "3D models optimized by a custom pipeline, with every license credited.",
+          ],
+        },
       },
     },
   },
