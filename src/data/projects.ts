@@ -647,8 +647,8 @@ export const projects: Project[] = [
       {
         src: "/projects/waypoint-inicio.jpg",
         alt: {
-          es: "La entrada: se describe el viaje en una frase y Waypoint arma el recorrido",
-          en: "The start screen: describe the trip in one sentence and Waypoint builds the route",
+          es: "La entrada: se describe el viaje en una frase y Waypoint AI arma el recorrido",
+          en: "The start screen: describe the trip in one sentence and Waypoint AI builds the route",
         },
       },
       {
@@ -675,7 +675,7 @@ export const projects: Project[] = [
     featured: true,
     i18n: {
       es: {
-        title: "Waypoint",
+        title: "Waypoint AI",
         tagline:
           "Planificador de viajes conversacional por El Salvador: el modelo traduce la frase del usuario a restricciones y un motor determinista las hace cumplir, sobre lugares y distancias reales.",
         role: "Fullstack Developer · AI Engineering",
@@ -687,7 +687,7 @@ export const projects: Project[] = [
           "Sobre un banco de 26 casos: 25 cumplen todas las restricciones duras, cero lugares inventados en 321 paradas generadas y cero de 240 paradas fuera de horario. El factor de desvío (1.45) y las velocidades (35 a 62 km/h según el tramo) se midieron contra 812 pares reales en lugar de elegirse a ojo. Catálogo de 5.786 lugares activos, 743 tests en el backend y 55 en el frontend. Demo pública en línea.",
       },
       en: {
-        title: "Waypoint",
+        title: "Waypoint AI",
         tagline:
           "Conversational trip planner for El Salvador: the model turns the user's sentence into constraints and a deterministic engine enforces them, over real places and real distances.",
         role: "Fullstack Developer · AI Engineering",
