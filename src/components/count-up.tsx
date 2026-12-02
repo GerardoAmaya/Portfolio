@@ -8,13 +8,23 @@ const PATTERN = /^(\D*)(\d+)(.*)$/;
  * Cuenta desde 0 hasta el número del valor ("4+", "10 años") cuando entra en
  * pantalla. Textos sin número ("CPA") se muestran tal cual.
  */
-export function CountUp({ value, duration = 1400 }: { value: string; duration?: number }) {
+export function CountUp({
+  value,
+  duration = 1400,
+  paused,
+}: {
+  value: string;
+  duration?: number;
+  /** Mientras sea true no cuenta; empieza al pasar a false */
+  paused?: boolean;
+}) {
   const ref = React.useRef<HTMLSpanElement>(null);
 
   React.useEffect(() => {
     const el = ref.current;
     const match = value.match(PATTERN);
-    if (!el || !match || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || !match || paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
 
     const [, prefix, digits, suffix] = match;
     const target = Number(digits);
@@ -43,7 +53,7 @@ export function CountUp({ value, duration = 1400 }: { value: string; duration?: 
       cancelAnimationFrame(frame);
       el.textContent = value;
     };
-  }, [value, duration]);
+  }, [value, duration, paused]);
 
   return (
     <span ref={ref} className="tabular-nums">

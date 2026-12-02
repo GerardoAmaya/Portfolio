@@ -72,6 +72,170 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "dental-care-ai",
+    categories: ["ai", "fullstack"],
+    year: "2026",
+    updatedAt: "2026-12-02",
+    cover: "/projects/dental-care-ai-portada.webp",
+    // Videos grabados de la demo en vivo, a 30 fps
+    gallery: [
+      {
+        src: "/projects/dental-care-ai-landing-poster.webp",
+        video: "/projects/dental-care-ai-landing.mp4",
+        alt: {
+          es: "La portada: un dictado marca los hallazgos en la boca 3D y suma el presupuesto, y la IA lee una radiografía",
+          en: "The home page: a dictation marks findings on the 3D mouth and adds up the quote, then the AI reads a radiograph",
+        },
+      },
+      {
+        src: "/projects/dental-care-ai-dictado-poster.webp",
+        video: "/projects/dental-care-ai-dictado.mp4",
+        alt: {
+          es: "Dictado: el dentista escribe lo que ve y la IA propone cuatro hallazgos con las palabras que los respaldan",
+          en: "Dictation: the dentist types what they see and the AI proposes four findings with the words behind each one",
+        },
+      },
+      {
+        src: "/projects/dental-care-ai-radiografia-poster.webp",
+        video: "/projects/dental-care-ai-radiografia.mp4",
+        alt: {
+          es: "La IA lee una panorámica sintética, encuentra 2 de 3 caries ocultas sin falsas alarmas y lo deja para confirmar",
+          en: "The AI reads a synthetic panoramic, finds 2 of 3 hidden caries with no false alarms and leaves it to confirm",
+        },
+      },
+      {
+        src: "/projects/dental-care-ai-boca-3d-poster.webp",
+        video: "/projects/dental-care-ai-boca-3d.mp4",
+        alt: {
+          es: "La boca en 3D, generada en código: cada etiqueta resalta su pieza y la cámara gira a las vistas rápidas",
+          en: "The mouth in 3D, generated in code: each label highlights its tooth and the camera turns to the quick views",
+        },
+      },
+      {
+        src: "/projects/dental-care-ai-expediente.webp",
+        alt: {
+          es: "El expediente: odontograma 2D con atajos de teclado, el historial de la pieza y el presupuesto",
+          en: "The patient record: a keyboard-first 2D odontogram, the tooth's history and the running quote",
+        },
+      },
+      {
+        src: "/projects/dental-care-ai-movil.webp",
+        alt: {
+          es: "El link del paciente en el celular: su plan con el total, cada tratamiento en palabras simples y la etapa por firmar",
+          en: "The patient link on a phone: the plan total, each treatment in plain words and the stage ready to sign",
+        },
+      },
+      {
+        src: "/projects/dental-care-ai-presentacion.webp",
+        alt: {
+          es: "En el sillón, el plan a pantalla completa, un tratamiento a la vez",
+          en: "In the chair, the plan goes full screen, one treatment at a time",
+        },
+      },
+      {
+        src: "/projects/dental-care-ai-panel.webp",
+        alt: {
+          es: "El panel de la clínica: consultas, lo firmado y lo cobrado por mes, y la aceptación de planes",
+          en: "The clinic dashboard: visits, money signed and collected per month, and plan acceptance",
+        },
+      },
+      {
+        src: "/projects/dental-care-ai-inicio.webp",
+        alt: {
+          es: "El inicio de la clínica: a quién dar seguimiento hoy y la lista de pacientes con el estado de su plan",
+          en: "The clinic home: who to follow up today and the patient list with each plan's status",
+        },
+      },
+    ],
+    stack: [
+      "Next.js",
+      "NestJS",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Claude AI",
+      "three.js",
+      "Stripe",
+      "Google Cloud Run",
+      "Terraform",
+    ],
+    repoUrl: "https://github.com/GerardoAmaya/dental-care-ai",
+    liveUrl: "https://web-548809583346.us-east1.run.app",
+    featured: true,
+    i18n: {
+      es: {
+        title: "Dental Care AI",
+        tagline:
+          "Software para clínicas dentales asistido por IA: la consulta se vuelve un plan de tratamiento que el paciente entiende, firma y paga desde su celular.",
+        role: "Fullstack Developer · AI Engineering",
+        problem:
+          "En una clínica dental pequeña el plan vive en la cabeza del dentista y en una ficha de papel. El paciente se va con un número y una idea vaga de qué está pagando, y por eso los planes se posponen. La clínica, a su vez, no sabe cuántos planes se aceptan ni cuánto trabajo aceptado sigue sin hacerse. Proyecto de portafolio: todos los pacientes son ficticios.",
+        solution:
+          "La regla es que la IA propone y el dentista confirma: nada de lo que dice el modelo llega al expediente sin que el dentista lo revise. El dentista dicta lo que ve y Claude lo convierte en hallazgos con salida estructurada, en streaming y validados otra vez contra el catálogo FDI; lo ambiguo queda como «no entendido». También lee una radiografía panorámica y sugiere caries, marcadas como sugerencia y nunca como diagnóstico. Los hallazgos son eventos inmutables (un trigger rechaza UPDATE y DELETE incluso al dueño de la tabla), y el odontograma 2D, la boca en 3D y la línea de tiempo son proyecciones de esos eventos. Los dientes 3D se generan en código, sin modelos que licenciar ni descargar. Cada clínica queda aislada dos veces: un filtro explícito en cada consulta y row level security forzada en PostgreSQL, con un rol de API que no puede saltársela. El paciente recibe un link por WhatsApp, confirma su fecha de nacimiento, ve su boca en 3D y cada tratamiento explicado en palabras simples, firma cada etapa (PDF sellado con PAdES) y la paga con Stripe Checkout en modo de prueba; el dinero se guarda en centavos enteros. Monorepo con Next.js 16 y NestJS 12 en Cloud Run, Prisma 7, PostgreSQL en Neon e infraestructura con Terraform.",
+        outcome:
+          "En línea en Cloud Run, en español e inglés, con tema claro y oscuro. El dictado acertó 12 de 12 casos de prueba (dos fuera del catálogo y uno con inyección de prompt), con una mediana de 2.1 s. En panorámicas sintéticas la IA encontró 19 de 24 caries ocultas en el nivel difícil y 24 de 24 en el fácil, sin falsas alarmas; son imágenes sintéticas y no radiografías reales, y así se dice. La boca 3D pesa 0 bytes de modelos y 241 KB comprimidos de three.js, que se cargan solo donde se usan, y se ve en unos 2.0 s en un celular con la CPU 4 veces más lenta. La portada carga en 0.5 a 0.6 s. Cada push corre 117 pruebas unitarias, 87 de API contra PostgreSQL con RLS y 48 en navegador, y cada categoría del OWASP Top 10 tiene su control y su prueba. Las decisiones con alternativas reales quedan escritas en 19 ADR.",
+      },
+      en: {
+        title: "Dental Care AI",
+        tagline:
+          "AI-assisted software for dental clinics: the visit becomes a treatment plan the patient understands, signs and pays for from their phone.",
+        role: "Fullstack Developer · AI Engineering",
+        problem:
+          "In a small dental clinic the plan lives in the dentist's head and on a paper chart. The patient leaves with a number and a vague idea of what it pays for, which is why plans get postponed. The clinic, in turn, has no view of how many plans get accepted or how much accepted work is still undone. Portfolio project: every patient is fictitious.",
+        solution:
+          'The rule is that the AI proposes and the dentist confirms: nothing the model says reaches the record until the dentist checks it. The dentist dictates what they see and Claude turns it into findings with structured output, streamed and checked again against the FDI catalog; anything ambiguous lands in "not understood". It also reads a panoramic radiograph and suggests caries, labeled as a suggestion and never a diagnosis. Findings are immutable events (a trigger refuses UPDATE and DELETE even for the table owner), and the 2D odontogram, the 3D mouth and the timeline are projections of those events. The 3D teeth are generated in code, with no models to license or download. Each clinic is isolated twice: an explicit filter in every query and row level security forced in PostgreSQL, with an API role that cannot bypass it. The patient gets a WhatsApp link, confirms their birth date, sees their mouth in 3D and every treatment in plain words, signs each stage (PDF sealed with PAdES) and pays it through Stripe Checkout in test mode; money is stored in integer cents. A monorepo with Next.js 16 and NestJS 12 on Cloud Run, Prisma 7, PostgreSQL on Neon and infrastructure in Terraform.',
+        outcome:
+          "Live on Cloud Run, in Spanish and English, with light and dark themes. Dictation got 12 of 12 test cases exactly right (two out of catalog and one prompt injection), with a median of 2.1 s. On synthetic panoramics the AI found 19 of 24 hidden caries in the hard tier and 24 of 24 in the easy one, with no false alarms; they are synthetic images, not real radiographs, and it says so. The 3D mouth weighs 0 bytes of models and 241 KB gzipped of three.js, loaded only where it is used, and shows in about 2.0 s on a phone with the CPU slowed 4x. The home page loads in 0.5 to 0.6 s. Every push runs 117 unit tests, 87 API tests against PostgreSQL with RLS and 48 browser runs, and every OWASP Top 10 category has its control and its test. Decisions with real alternatives are written down in 19 ADRs.",
+      },
+    },
+    brief: {
+      es: {
+        problem:
+          "El plan vive en la cabeza del dentista: el paciente se va con un número que no entiende y la clínica no sabe cuántos planes se aceptan.",
+        solution: {
+          lead: "La IA propone y el dentista confirma: Claude convierte el dictado en hallazgos y lee la radiografía, pero nada entra al expediente sin revisión.",
+          points: [
+            "Hallazgos como eventos inmutables; el odontograma 2D y la boca 3D son proyecciones.",
+            "Dientes 3D generados en código: cero modelos que licenciar o descargar.",
+            "Cada clínica aislada dos veces: filtro en la API y row level security.",
+            "El paciente ve su plan en el celular, firma con PAdES y paga con Stripe.",
+          ],
+        },
+        outcome: {
+          lead: "En línea en Cloud Run, en español e inglés, con cada cifra medida y sus límites dichos.",
+          points: [
+            "Dictado: **12 de 12** casos exactos, con una mediana de **2.1 s**.",
+            "Panorámicas sintéticas: **19 de 24** caries en el nivel difícil, sin falsas alarmas.",
+            "La boca 3D: **0 bytes** de modelos y unos **2.0 s** en un celular lento.",
+            "**117** pruebas unitarias, **87** de API y **48** en navegador en cada push.",
+          ],
+        },
+      },
+      en: {
+        problem:
+          "The plan lives in the dentist's head: the patient leaves with a number they don't understand, and the clinic can't tell how many plans get accepted.",
+        solution: {
+          lead: "The AI proposes and the dentist confirms: Claude turns dictation into findings and reads the radiograph, but nothing reaches the record unchecked.",
+          points: [
+            "Findings are immutable events; the 2D odontogram and 3D mouth are projections.",
+            "3D teeth generated in code: zero models to license or download.",
+            "Each clinic isolated twice: a filter in the API and row level security.",
+            "The patient sees the plan on their phone, signs with PAdES and pays with Stripe.",
+          ],
+        },
+        outcome: {
+          lead: "Live on Cloud Run, in Spanish and English, with every figure measured and its limits stated.",
+          points: [
+            "Dictation: **12 of 12** cases exact, with a median of **2.1 s**.",
+            "Synthetic panoramics: **19 of 24** caries found in the hard tier, no false alarms.",
+            "The 3D mouth: **0 bytes** of models and about **2.0 s** on a slow phone.",
+            "**117** unit tests, **87** API tests and **48** browser runs on every push.",
+          ],
+        },
+      },
+    },
+  },
+  {
     slug: "airspace-wear",
     categories: ["fullstack", "frontend", "ai"],
     year: "2026",
@@ -303,50 +467,65 @@ export const projects: Project[] = [
     slug: "smart-report-ia",
     categories: ["ai", "fullstack"],
     year: "2026",
-    updatedAt: "2026-11-20",
+    updatedAt: "2026-12-02",
     // Nombre nuevo en cada cambio: /projects/* se sirve con caché inmutable de un año
-    cover: "/projects/smart-report-ia-entrada.jpg",
+    cover: "/projects/smart-report-ia-portada.webp",
     gallery: [
       {
-        src: "/projects/smart-report-ia-entrada.jpg",
+        src: "/projects/smart-report-ia-bienvenida-poster.webp",
+        video: "/projects/smart-report-ia-bienvenida.mp4",
+        alt: {
+          es: "La presentación: tres reportes del mismo bache; el código junta dos y deja el tercero como dudoso",
+          en: "The landing page: three reports of the same pothole; the code groups two and flags the third as doubtful",
+        },
+      },
+      {
+        src: "/projects/smart-report-ia-bot-dic.webp",
+        alt: {
+          es: "El bot: foto y ubicación, la propuesta del modelo para confirmar y el aviso de cierre con la foto del arreglo",
+          en: "The bot: photo and location, the model's proposal to confirm, and the closing notice with the repair photo",
+        },
+      },
+      {
+        src: "/projects/smart-report-ia-entrada-dic.webp",
         alt: {
           es: "La entrada: Google para quien trabaja y contraseña para quien viene a mirar",
           en: "The login: Google for staff and a password for visitors who just want to look",
         },
       },
       {
-        src: "/projects/smart-report-ia-resumen.jpg",
+        src: "/projects/smart-report-ia-resumen-dic.webp",
         alt: {
           es: "El resumen, con «Lo que acaba de pasar»: un feed en vivo sobre los avisos de Postgres",
           en: "The summary with “What just happened”, a live feed on top of Postgres notifications",
         },
       },
       {
-        src: "/projects/smart-report-ia-caso.jpg",
+        src: "/projects/smart-report-ia-caso-dic.webp",
         alt: {
           es: "Un caso cerrado de punta a punta: la foto del reporte, el despacho y la foto del arreglo, obligatoria para cerrar",
           en: "A case closed end to end: the report photo, the dispatch and the repair photo, which is required to close it",
         },
       },
       {
-        src: "/projects/smart-report-ia-mapa-3d.jpg",
+        src: "/projects/smart-report-ia-mapa-3d-dic.webp",
         alt: {
           es: "Mapa 3D con MapLibre: edificios en relieve y los casos como columnas, rojas donde hay algo urgente",
           en: "3D map with MapLibre: buildings in relief and cases as columns, red where something is urgent",
         },
       },
       {
-        src: "/projects/smart-report-ia-asistente.jpg",
+        src: "/projects/smart-report-ia-asistente-dic.webp",
         alt: {
           es: "«Pregúntale al tablero»: el asistente contesta con los datos del sistema y solo puede mirar",
           en: "“Ask the dashboard”: the assistant answers with the system's data and can only look",
         },
       },
       {
-        src: "/projects/smart-report-ia-movil.jpg",
+        src: "/projects/smart-report-ia-movil-dic.webp",
         alt: {
-          es: "En el celular, el tablero cambia de forma para despachar desde la calle",
-          en: "On phones the dashboard changes shape so crews can dispatch from the street",
+          es: "En el celular: la cola, un caso cerrado y el resumen, con la navegación abajo",
+          en: "On phones: the queue, a closed case and the summary, with navigation at the bottom",
         },
       },
     ],
@@ -371,6 +550,10 @@ export const projects: Project[] = [
         href: "https://t.me/smartreport_sv_bot",
         label: { es: "Probar el bot", en: "Try the bot" },
       },
+      {
+        href: "https://smart-report-sv.duckdns.org/bienvenida",
+        label: { es: "Ver la presentación", en: "See the overview" },
+      },
     ],
     // Usuario de solo lectura; la contraseña es pública en el README del proyecto
     demoLogin: {
@@ -392,7 +575,7 @@ export const projects: Project[] = [
         solution:
           "El principio es que el modelo propone, el código decide, y lo que no se puede sostener se informa. Claude Haiku 4.5 mira la foto y propone categoría y urgencia con salida por esquema, y el bot pide confirmación antes de aceptarla: clasificar en silencio y equivocarse manda una cuadrilla de agua a arreglar una luminaria. La agrupación no la decide el modelo sino código: se agrupa por la categoría que confirmó una persona y por la distancia medida con PostGIS, y la huella perceptual de la foto se anota como evidencia pero no fuerza la unión, porque una imagen idéntica a 60 m puede ser un reenvío. Hay tres salidas y no dos (agrupado, dudoso o solo), porque separar dos reportes del mismo caso es molesto, pero juntar dos problemas distintos esconde uno: lo que queda en el límite se marca como dudoso, con el motivo, esperando a una persona. La ubicación se pide con el botón nativo de Telegram porque la compresión de la plataforma borra los metadatos de la foto, y si el modelo falla o se queda sin saldo, el bot pide la categoría con botones y el reporte entra igual. En el tablero, «Pregúntale al tablero», que se abre desde un robot flotante, contesta preguntas como «¿qué quedó pendiente?» con los datos del sistema y enlaces a cada caso, pero solo puede mirar: el modelo elige entre consultas escritas en código, que corren en una transacción de solo lectura, y asignar o cerrar sigue siendo cosa de una persona. Donde el sistema duda, «Comparar las fotos» le pide al modelo una segunda mirada a las dos imágenes: sugiere, y decide la persona. El tablero suma un mapa 3D hecho con el mismo MapLibre, sin librerías de 3D, un feed de «lo que acaba de pasar» que se mueve con los mismos avisos de Postgres, y en el celular cambia de forma para que la cuadrilla despache desde la calle. Sin Redis y sin bus de mensajes: la cola es una tabla con FOR UPDATE SKIP LOCKED y el tablero se actualiza por SSE sobre LISTEN/NOTIFY de Postgres.",
         outcome:
-          "Está en producción y se puede probar: el bot de Telegram y el tablero, con un usuario de prueba de solo lectura. Corre en una sola máquina ARM de Oracle Cloud Always Free con Docker Compose y Caddy, y todo lo que la rodea (Cloudflare R2, DuckDNS, OpenFreeMap, GitHub Actions) está en niveles gratuitos permanentes: la infraestructura cuesta USD 0 al mes y el único costo es el modelo, USD 0,0018 medidos por foto, porque se le manda la miniatura y no el original. El asistente del tablero tiene tope diario por persona, así que el acceso público no puede gastar más de unos USD 0,07 al día. El ciclo real está cerrado de punta a punta en producción: un reporte mandado desde un teléfono (calle anegada en Mejicanos) recorrió propuesta de categoría, confirmación, asignación, «en curso» y cierre con foto del arreglo, y los avisos llegaron de vuelta; comprobado en los datos y no solo en la pantalla. El cierre no se permite sin foto de evidencia, porque un cierre sin evidencia es una afirmación que nadie puede comprobar. 312 pruebas y nueve recorridos de Playwright corren en CI contra el sistema levantado. Las fases de clasificación y agrupación siguen abiertas a propósito: su verificación pide 200 fotos etiquetadas y 200 reportes agrupados a mano, y el código que las mide avisa cuando la muestra no alcanza en vez de dar un número.",
+          "Está en producción y se puede probar: el bot de Telegram y el tablero, con un usuario de prueba de solo lectura. Corre en una sola máquina ARM de Oracle Cloud Always Free con Docker Compose y Caddy, y todo lo que la rodea (Cloudflare R2, DuckDNS, OpenFreeMap, GitHub Actions) está en niveles gratuitos permanentes: la infraestructura cuesta USD 0 al mes y el único costo es el modelo, USD 0,0018 medidos por foto, porque se le manda la miniatura y no el original. El asistente del tablero tiene tope diario por persona, así que el acceso público no puede gastar más de unos USD 0,07 al día. El ciclo real está cerrado de punta a punta en producción: un reporte mandado desde un teléfono (calle anegada en Mejicanos) recorrió propuesta de categoría, confirmación, asignación, «en curso» y cierre con foto del arreglo, y los avisos llegaron de vuelta; comprobado en los datos y no solo en la pantalla. El cierre no se permite sin foto de evidencia, porque un cierre sin evidencia es una afirmación que nadie puede comprobar. 339 pruebas y 14 recorridos de Playwright corren en CI contra el sistema levantado. Una página de presentación explica qué es, cómo funciona y qué está medido, con un ejemplo animado de tres reportes y la conversación del bot armada con sus propios textos. Las fases de clasificación y agrupación siguen abiertas a propósito: su verificación pide 200 fotos etiquetadas y 200 reportes agrupados a mano, y el código que las mide avisa cuando la muestra no alcanza en vez de dar un número.",
       },
       en: {
         title: "Smart Report IA",
@@ -404,7 +587,7 @@ export const projects: Project[] = [
         solution:
           "The principle is that the model proposes, the code decides, and whatever cannot be supported is disclosed. Claude Haiku 4.5 looks at the photo and proposes category and urgency with schema-constrained output, and the bot asks for confirmation before accepting it: classifying silently and getting it wrong sends a water crew to fix a streetlight. Grouping is decided by code, not the model: reports are grouped by the category a person confirmed and by distance measured with PostGIS, and the photo's perceptual hash is recorded as evidence but never forces a merge, because an identical image 60 m away may be a resend. There are three outcomes rather than two (grouped, doubtful or alone), because splitting two reports of the same case is annoying but merging two distinct problems hides one: anything borderline is flagged as doubtful, with the reason, waiting on a human. Location is requested through Telegram's native button because the platform's compression strips the photo's metadata, and if the model fails or runs out of credit, the bot asks for the category with buttons and the report still gets in. On the dashboard, “Ask the dashboard”, opened from a floating robot, answers questions such as “what is still pending?” with the system's data and links to each case, but it can only look: the model picks among queries written in code that run in a read-only transaction, and assigning or closing stays with a person. Where the system is in doubt, “Compare the photos” asks the model for a second look at both images: it suggests, and the person decides. The dashboard adds a 3D map built with the same MapLibre and no 3D library, a “what just happened” feed driven by the same Postgres notifications, and on phones it changes shape so crews can dispatch from the street. No Redis and no message bus: the queue is a table with FOR UPDATE SKIP LOCKED, and the dashboard updates over SSE on top of Postgres LISTEN/NOTIFY.",
         outcome:
-          'It is in production and can be tried: the Telegram bot and the dashboard, with a read-only demo user. It runs on a single Oracle Cloud Always Free ARM machine with Docker Compose and Caddy, and everything around it (Cloudflare R2, DuckDNS, OpenFreeMap, GitHub Actions) sits on permanent free tiers: infrastructure costs USD 0 a month and the only cost is the model, a measured USD 0.0018 per photo, because it receives the thumbnail rather than the original. The dashboard assistant has a daily cap per person, so public access cannot spend more than about USD 0.07 a day. The real cycle is closed end to end in production: a report sent from a phone (a flooded street in Mejicanos) went through category proposal, confirmation, assignment, "in progress" and closure with a photo of the repair, and the notifications came back; verified in the data, not just on screen. Closing is blocked without an evidence photo, because a closure with no evidence is a claim nobody can check. 312 tests and nine Playwright journeys run in CI against the running system. The classification and grouping phases stay open on purpose: their verification needs 200 hand-labeled photos and 200 hand-grouped reports, and the code that measures them reports an insufficient sample instead of producing a number.',
+          'It is in production and can be tried: the Telegram bot and the dashboard, with a read-only demo user. It runs on a single Oracle Cloud Always Free ARM machine with Docker Compose and Caddy, and everything around it (Cloudflare R2, DuckDNS, OpenFreeMap, GitHub Actions) sits on permanent free tiers: infrastructure costs USD 0 a month and the only cost is the model, a measured USD 0.0018 per photo, because it receives the thumbnail rather than the original. The dashboard assistant has a daily cap per person, so public access cannot spend more than about USD 0.07 a day. The real cycle is closed end to end in production: a report sent from a phone (a flooded street in Mejicanos) went through category proposal, confirmation, assignment, "in progress" and closure with a photo of the repair, and the notifications came back; verified in the data, not just on screen. Closing is blocked without an evidence photo, because a closure with no evidence is a claim nobody can check. 339 tests and 14 Playwright journeys run in CI against the running system. A landing page explains what it is, how it works and what is measured, with an animated example of three reports and the bot conversation built from its own texts. The classification and grouping phases stay open on purpose: their verification needs 200 hand-labeled photos and 200 hand-grouped reports, and the code that measures them reports an insufficient sample instead of producing a number.',
       },
     },
     brief: {
@@ -425,7 +608,7 @@ export const projects: Project[] = [
           points: [
             "La infraestructura cuesta **USD 0** al mes: todo está en niveles gratuitos permanentes.",
             "El único costo es el modelo: **USD 0,0018** medidos por foto.",
-            "**312 pruebas** y **nueve recorridos** de Playwright corren en CI contra el sistema levantado.",
+            "**339 pruebas** y **14 recorridos** de Playwright corren en CI contra el sistema levantado.",
             "Clasificación y agrupación siguen abiertas a propósito: sin muestra suficiente, no hay número.",
           ],
         },
@@ -447,7 +630,7 @@ export const projects: Project[] = [
           points: [
             "Infrastructure costs **USD 0** a month: everything sits on permanent free tiers.",
             "The only cost is the model: a measured **USD 0.0018** per photo.",
-            "**312 tests** and **nine Playwright journeys** run in CI against the running system.",
+            "**339 tests** and **14 Playwright journeys** run in CI against the running system.",
             "Classification and grouping stay open on purpose: no number without a large enough sample.",
           ],
         },
@@ -566,9 +749,70 @@ export const projects: Project[] = [
   {
     slug: "docu-flow",
     categories: ["ai", "fullstack"],
-    updatedAt: "2026-09-08",
+    updatedAt: "2026-12-02",
     year: "2026",
-    cover: "/projects/docu-flow.jpg",
+    cover: "/projects/docu-flow-portada.webp",
+    gallery: [
+      {
+        src: "/projects/docu-flow-landing-poster.webp",
+        video: "/projects/docu-flow-landing.mp4",
+        alt: {
+          es: "La portada: una factura de ejemplo se lee campo por campo y lo dudoso queda marcado",
+          en: "The home page: a sample invoice is read field by field and anything doubtful gets flagged",
+        },
+      },
+      {
+        src: "/projects/docu-flow-revision-poster.webp",
+        video: "/projects/docu-flow-revision.mp4",
+        alt: {
+          es: "Revisión de una foto degradada: la lupa muestra de dónde salió el proveedor, se corrige y queda verificado",
+          en: "Reviewing a degraded photo: the lens shows where the vendor came from, it gets corrected and verified",
+        },
+      },
+      {
+        src: "/projects/docu-flow-analista-poster.webp",
+        video: "/projects/docu-flow-analista.mp4",
+        alt: {
+          es: "El Analista IA responde el mes con más facturación con cifras exactas sacadas de SQL, y su gráfico",
+          en: "The AI analyst answers which month billed the most, with exact SQL figures and a chart",
+        },
+      },
+      {
+        src: "/projects/docu-flow-panel.webp",
+        alt: {
+          es: "El panel: total facturado, documentos que pasaron sin revisión y lo que espera confirmación",
+          en: "The dashboard: total billed, documents that passed without review and what awaits confirmation",
+        },
+      },
+      {
+        src: "/projects/docu-flow-categorias.webp",
+        alt: {
+          es: "Gasto por categoría: cada factura se clasifica en la misma llamada que la lee",
+          en: "Spending by category: each invoice is classified in the same call that reads it",
+        },
+      },
+      {
+        src: "/projects/docu-flow-proveedores.webp",
+        alt: {
+          es: "Mapa de proveedores: las variantes de un mismo nombre se unifican antes de sumar",
+          en: "Vendor map: variants of the same name are merged before adding up",
+        },
+      },
+      {
+        src: "/projects/docu-flow-excel.webp",
+        alt: {
+          es: "El Excel exportado: resumen con gráficos nativos y totales que se recalculan",
+          en: "The exported Excel file: a summary with native charts and totals that recalculate",
+        },
+      },
+      {
+        src: "/projects/docu-flow-movil.webp",
+        alt: {
+          es: "En el celular: revisión con lupa, calendario de gasto y categorías en tema oscuro",
+          en: "On phones: review with the lens, a spending calendar and categories in dark mode",
+        },
+      },
+    ],
     stack: [
       "Python",
       "FastAPI",
@@ -578,8 +822,11 @@ export const projects: Project[] = [
       "Claude AI",
       "Next.js",
       "Docker",
+      "Google Cloud",
+      "Vercel",
     ],
     repoUrl: "https://github.com/GerardoAmaya/docu-flow",
+    liveUrl: "https://docu-flow-nine-xi.vercel.app",
     featured: true,
     i18n: {
       es: {
@@ -590,9 +837,9 @@ export const projects: Project[] = [
         problem:
           "Una PyME recibe facturas en tres formatos a la vez: PDFs de facturación electrónica, PDFs escaneados y fotos tomadas con el celular. Pasarlas al sistema contable es digitación manual. Automatizarla es fácil de empezar y difícil de terminar, porque tanto el OCR como el modelo se equivocan, y lo hacen sin avisar.",
         solution:
-          "Construí un pipeline asíncrono con Celery y Redis en el que cada campo extraído lleva su score de confianza y su procedencia: los que no superan el umbral entran a una cola de revisión humana en lugar de contaminar la base. Tesseract con preprocesamiento OpenCV para las fotos con sombra, Claude Haiku 4.5 para la extracción y Claude Sonnet 5 para las respuestas, y PostgreSQL 16 con pgvector para guardar datos estructurados y vectores en un solo motor. El chat separa las preguntas semánticas, que van por búsqueda híbrida y RAG con citas a la página exacta, de las de agregación, que van por SQL: un recuperador top-k solo ve una muestra del corpus y respondería con seguridad sobre un subconjunto.",
+          "Construí un pipeline asíncrono con Celery y Redis en el que cada campo extraído lleva su score de confianza y su procedencia: los que no superan el umbral entran a una cola de revisión humana en lugar de contaminar la base. Tesseract con preprocesamiento OpenCV para las fotos con sombra, Claude Haiku 4.5 para la extracción y Claude Sonnet 5 para las respuestas, y PostgreSQL 16 con pgvector para guardar datos estructurados y vectores en un solo motor. El chat separa las preguntas semánticas, que van por búsqueda híbrida y RAG con citas a la página exacta, de las de agregación, que van por SQL: un recuperador top-k solo ve una muestra del corpus y respondería con seguridad sobre un subconjunto. Medido: el RAG sumó $1,298.96 con las 7 facturas que le tocó ver, y el total real sobre las 12 es $1,881.06. Por eso las cifras las responde el Analista IA del panel (Claude Haiku 5.5 con tool use), que elige entre consultas SQL fijas y redacta con lo que devuelven. Cada factura se clasifica en una categoría de gasto en la misma llamada que la lee, las variantes de un proveedor se unifican por trigramas antes de sumar, las facturas electrónicas de Hacienda (DTE) entran como JSON sin OCR ni modelo, y todo se descarga en un Excel con resumen, gráficos y totales que se recalculan. Las cuentas entran con Google por invitación, cada una en su propio espacio, con cupos que ajusta el admin.",
         outcome:
-          "Medido sobre 120 campos con etiquetas de referencia: 93.3% de exactitud cuando el sistema responde y apenas 1.7% de fallos silenciosos, a un costo de 0.0045 USD por documento. Ante documentos ilegibles se abstiene en lugar de inventar, y lo que no resuelve queda en la cola de revisión. Demo pública con 12 facturas ya procesadas.",
+          "Medido sobre 120 campos con etiquetas de referencia: 93.3% de exactitud cuando el sistema responde y apenas 1.7% de fallos silenciosos, a un costo de 0.0045 USD por documento. Ante documentos ilegibles se abstiene en lugar de inventar, y lo que no resuelve queda en la cola de revisión. Demo pública en Vercel, sin registro y en español e inglés, con 12 facturas ya procesadas; la API corre en una máquina e2-micro de Google Cloud.",
       },
       en: {
         title: "DocuFlow",
@@ -602,9 +849,9 @@ export const projects: Project[] = [
         problem:
           "A small business receives invoices in three formats at once: e-invoicing PDFs, scanned PDFs and photos taken on a phone. Getting them into the accounting system means manual data entry. Automating it is easy to start and hard to finish, because both the OCR and the model make mistakes, and they make them silently.",
         solution:
-          "Built an async pipeline on Celery and Redis where every extracted field carries its confidence score and provenance: anything below the threshold goes to a human review queue instead of polluting the database. Tesseract with OpenCV preprocessing for shadowed phone photos, Claude Haiku 4.5 for extraction and Claude Sonnet 5 for answers, and PostgreSQL 16 with pgvector to keep structured data and embeddings in a single engine. The chat splits semantic questions, answered through hybrid search and RAG with citations to the exact page, from aggregation questions, answered with SQL: a top-k retriever only ever sees a sample of the corpus and would answer confidently about a subset.",
+          "Built an async pipeline on Celery and Redis where every extracted field carries its confidence score and provenance: anything below the threshold goes to a human review queue instead of polluting the database. Tesseract with OpenCV preprocessing for shadowed phone photos, Claude Haiku 4.5 for extraction and Claude Sonnet 5 for answers, and PostgreSQL 16 with pgvector to keep structured data and embeddings in a single engine. The chat splits semantic questions, answered through hybrid search and RAG with citations to the exact page, from aggregation questions, answered with SQL: a top-k retriever only ever sees a sample of the corpus and would answer confidently about a subset. Measured: RAG added up $1,298.96 from the 7 invoices it happened to see, while the real total across all 12 is $1,881.06. So figures are answered by the dashboard's AI analyst (Claude Haiku 5.5 with tool use), which picks among fixed SQL queries and writes from what they return. Each invoice is classified into a spending category in the same call that reads it, variants of a vendor name are merged by trigram similarity before adding up, Salvadoran e-invoices (DTE) come in as JSON with no OCR or model, and everything downloads as an Excel file with a summary, charts and totals that recalculate. Accounts sign in with Google by invitation, each in its own workspace, with quotas the admin sets.",
         outcome:
-          "Measured across 120 fields against ground-truth labels: 93.3% accuracy when the system answers and just 1.7% silent failures, at 0.0045 USD per document. Faced with illegible documents it abstains rather than inventing, and whatever it cannot resolve lands in the review queue. Public demo with 12 invoices already processed.",
+          "Measured across 120 fields against ground-truth labels: 93.3% accuracy when the system answers and just 1.7% silent failures, at 0.0045 USD per document. Faced with illegible documents it abstains rather than inventing, and whatever it cannot resolve lands in the review queue. Public demo on Vercel, no sign-up, in Spanish and English, with 12 invoices already processed; the API runs on a Google Cloud e2-micro machine.",
       },
     },
     brief: {
@@ -614,8 +861,8 @@ export const projects: Project[] = [
         solution: {
           lead: "Un pipeline asíncrono con Celery y Redis en el que cada campo lleva su confianza y procedencia, y lo que no supera el umbral va a revisión humana.",
           points: [
-            "Tesseract con preprocesamiento OpenCV para las fotos con sombra.",
-            "Claude Haiku 4.5 para la extracción y Claude Sonnet 5 para las respuestas.",
+            "Claude Haiku 4.5 extrae; el Analista IA responde las cifras con consultas SQL fijas.",
+            "Categorías de gasto, proveedores unificados, facturas DTE de Hacienda y Excel.",
             "PostgreSQL 16 con pgvector: datos estructurados y vectores en un solo motor.",
             "Preguntas semánticas por RAG, citando la página exacta; las de agregación, por SQL.",
           ],
@@ -626,7 +873,7 @@ export const projects: Project[] = [
             "**93.3%** de exactitud cuando el sistema responde.",
             "Apenas **1.7%** de fallos silenciosos.",
             "**0.0045 USD** por documento.",
-            "Ante documentos ilegibles se abstiene en lugar de inventar.",
+            "El RAG solo sumó **$1,298.96**; con SQL, el total real es **$1,881.06**.",
           ],
         },
       },
@@ -636,8 +883,8 @@ export const projects: Project[] = [
         solution: {
           lead: "An async pipeline on Celery and Redis where every field carries its confidence and provenance, and anything below the threshold goes to human review.",
           points: [
-            "Tesseract with OpenCV preprocessing for shadowed phone photos.",
-            "Claude Haiku 4.5 for extraction and Claude Sonnet 5 for answers.",
+            "Claude Haiku 4.5 extracts; the AI analyst answers figures with fixed SQL queries.",
+            "Spending categories, merged vendors, Salvadoran DTE e-invoices and Excel export.",
             "PostgreSQL 16 with pgvector: structured data and embeddings in a single engine.",
             "Semantic questions go through RAG citing the exact page; aggregation questions, through SQL.",
           ],
@@ -648,7 +895,7 @@ export const projects: Project[] = [
             "**93.3%** accuracy when the system answers.",
             "Just **1.7%** silent failures.",
             "**0.0045 USD** per document.",
-            "Faced with illegible documents it abstains rather than inventing.",
+            "RAG alone added up **$1,298.96**; with SQL, the real total is **$1,881.06**.",
           ],
         },
       },
