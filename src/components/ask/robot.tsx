@@ -23,10 +23,10 @@ import {
   animate,
   motion,
   useMotionValue,
-  useReducedMotion,
   useSpring,
   type MotionValue,
 } from "motion/react";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import {
   useCallback,
   useEffect,
@@ -149,7 +149,7 @@ export function Robot({
   /** Frases del globo, ya traducidas; se van turnando */
   bubbles: string[];
 }) {
-  const reduced = !!useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const [hover, setHover] = useState(false);
   const [blink, setBlink] = useState(false);
   const [asleep, setAsleep] = useState(false);
@@ -696,7 +696,7 @@ function Zzz() {
  * aquí es donde se ve que piensa.
  */
 export function RobotMini({ thinking, className }: { thinking: boolean; className?: string }) {
-  const reduced = !!useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const still = useMotionValue(0);
   return (
     <span className={cn("inline-block size-8 shrink-0", className)}>
@@ -854,6 +854,8 @@ function RobotDrawing({
           cy="5"
           r="3.2"
           fill={`url(#${id("light")})`}
+          // Radio inicial como número: leído del atributo es el texto "3.2" y Motion avisa que no lo anima
+          initial={{ r: 3.2 }}
           // Se agranda con el radio y no con scale: dentro de un SVG el origen
           // del scale se calcula aparte y la luz se despegaba de la antena.
           animate={

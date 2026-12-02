@@ -3,7 +3,8 @@
 import * as React from "react";
 import Image from "next/image";
 import Autoplay from "embla-carousel-autoplay";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
@@ -44,7 +45,7 @@ const MIN_OPACITY = 0.4;
  */
 export function ProjectCarousel({ slides, title }: { slides: CarouselSlide[]; title: string }) {
   const t = useTranslations("Projects.carousel");
-  const reduced = !!useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const count = slides.length;
   const multiple = count > 1;
 
