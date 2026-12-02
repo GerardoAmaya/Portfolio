@@ -566,7 +566,7 @@ export const projects: Project[] = [
     featured: true,
     i18n: {
       es: {
-        title: "Smart Report IA",
+        title: "Smart Report AI",
         tagline:
           "Reportes ciudadanos de la vía pública en El Salvador: se reporta por Telegram en menos de un minuto y quien despacha ve los reportes repetidos agrupados, con la evidencia a la vista.",
         role: "Fullstack Developer · AI Engineering",
@@ -578,7 +578,7 @@ export const projects: Project[] = [
           "Está en producción y se puede probar: el bot de Telegram y el tablero, con un usuario de prueba de solo lectura. Corre en una sola máquina ARM de Oracle Cloud Always Free con Docker Compose y Caddy, y todo lo que la rodea (Cloudflare R2, DuckDNS, OpenFreeMap, GitHub Actions) está en niveles gratuitos permanentes: la infraestructura cuesta USD 0 al mes y el único costo es el modelo, USD 0,0018 medidos por foto, porque se le manda la miniatura y no el original. El asistente del tablero tiene tope diario por persona, así que el acceso público no puede gastar más de unos USD 0,07 al día. El ciclo real está cerrado de punta a punta en producción: un reporte mandado desde un teléfono (calle anegada en Mejicanos) recorrió propuesta de categoría, confirmación, asignación, «en curso» y cierre con foto del arreglo, y los avisos llegaron de vuelta; comprobado en los datos y no solo en la pantalla. El cierre no se permite sin foto de evidencia, porque un cierre sin evidencia es una afirmación que nadie puede comprobar. 339 pruebas y 14 recorridos de Playwright corren en CI contra el sistema levantado. Una página de presentación explica qué es, cómo funciona y qué está medido, con un ejemplo animado de tres reportes y la conversación del bot armada con sus propios textos. Las fases de clasificación y agrupación siguen abiertas a propósito: su verificación pide 200 fotos etiquetadas y 200 reportes agrupados a mano, y el código que las mide avisa cuando la muestra no alcanza en vez de dar un número.",
       },
       en: {
-        title: "Smart Report IA",
+        title: "Smart Report AI",
         tagline:
           "Citizen reports of street hazards in El Salvador: reporting takes under a minute over Telegram, and dispatchers see duplicate reports already grouped, with the evidence in plain sight.",
         role: "Fullstack Developer · AI Engineering",

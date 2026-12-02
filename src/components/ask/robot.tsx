@@ -3,7 +3,7 @@
 /**
  * El robot del asistente "Pregúntale a mi IA": la puerta de entrada al chat.
  *
- * Es el mismo personaje del asistente de Smart Report IA (cabeza con visor,
+ * Es el mismo personaje del asistente de Smart Report AI (cabeza con visor,
  * casco, antena con luz y la placa "IA"), con la paleta del portafolio: casco
  * violeta, luz fucsia y ojos lavanda. La vida está en los ojos: siguen el
  * cursor por toda la página con un poco de inercia, parpadean (a veces dos
