@@ -1,9 +1,9 @@
 {
   "Metadata": {
-    "siteName": "Gerardo Amaya · Fullstack Developer",
-    "defaultTitle": "Gerardo Amaya · Fullstack Developer",
+    "siteName": "Gerardo Amaya · Fullstack Software AI Engineer",
+    "defaultTitle": "Gerardo Amaya · Fullstack Software AI Engineer",
     "titleTemplate": "%s · Gerardo Amaya",
-    "description": "Fullstack developer with experience in Node, Nest.js, PHP, Laravel, Python, React, Next.js and Angular. I build solid, accessible, well-tested web applications and integrate LLMs in an auditable way.",
+    "description": "Fullstack Software AI Engineer with experience in Node, Nest.js, PHP, Laravel, Python, React, Next.js and Angular. I build solid, accessible, well-tested web applications and integrate LLMs in an auditable way.",
     "ogTagline": "I build solid web products and integrate AI you can audit."
   },
   "Nav": {
@@ -24,7 +24,7 @@
   },
   "Home": {
     "titleLead": "Hi, I'm Gerardo,",
-    "titleHighlight": "Fullstack Developer",
+    "titleHighlight": "Fullstack Software AI Engineer",
     "titleTail": "shipping solid web products.",
     "subtitle": "I build applications with Node, Nest.js, PHP, Laravel, Python, React and Next.js, and integrate language models into products you can audit. Focused on clean code, performance and accessible experiences.",
     "ctaProjects": "View projects",
@@ -53,11 +53,11 @@
   },
   "About": {
     "title": "About me",
-    "lead": "I'm a fullstack developer passionate about building useful, well-crafted software.",
+    "lead": "I'm a Fullstack Software AI Engineer: I build complete products, from the backend to the interface, with AI you can audit.",
     "paragraphs": [
-      "My main focus is the backend: REST APIs with Node, Nest.js and Express, PHP with Laravel, and Python with FastAPI, Flask and Django. I model data on MySQL, PostgreSQL, Oracle and MongoDB, and containerize with Docker so a project runs the same on any machine.",
+      "I work on the product end to end. On the server: REST APIs with Node, Nest.js and Express, PHP with Laravel, and Python with FastAPI, Flask and Django. I model data on MySQL, PostgreSQL, Oracle and MongoDB, and containerize with Docker so a project runs the same on any machine.",
       "On the client side I work with React, Next.js, Vue.js and Angular on TypeScript and Tailwind, caring about accessibility and performance from the first commit.",
-      "Lately I build systems that integrate language models without giving up auditability: data extraction with confidence measured field by field, semantic search with verifiable citations, and security test suites aligned with OWASP. I care about AI reaching production backed by evidence, not promises.",
+      "I build systems that integrate language models without giving up auditability: data extraction with confidence measured field by field, semantic search with verifiable citations, and security test suites aligned with OWASP. I care about AI reaching production backed by evidence, not promises.",
       "I'm motivated by collaborating with teams, writing code others can read effortlessly, and shipping products that solve real problems."
     ],
     "skillsTitle": "Tech stack",

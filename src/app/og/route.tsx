@@ -80,7 +80,7 @@ function CodeWindow() {
       </span>,
       <span key="b">:&nbsp;</span>,
       <span key="c" style={s}>
-        &quot;Fullstack&quot;
+        &quot;Fullstack AI&quot;
       </span>,
       <span key="d">,</span>,
     ],
@@ -256,7 +256,7 @@ export async function GET(request: Request) {
                 color: "transparent",
               }}
             >
-              Fullstack Developer
+              Fullstack Software AI Engineer
             </div>
             <div
               style={{

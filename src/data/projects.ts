@@ -167,7 +167,7 @@ export const projects: Project[] = [
         title: "Dental Care AI",
         tagline:
           "Software para clínicas dentales asistido por IA: la consulta se vuelve un plan de tratamiento que el paciente entiende, firma y paga desde su celular.",
-        role: "Fullstack Developer · AI Engineering",
+        role: "Fullstack Software AI Engineer",
         problem:
           "En una clínica dental pequeña el plan vive en la cabeza del dentista y en una ficha de papel. El paciente se va con un número y una idea vaga de qué está pagando, y por eso los planes se posponen. La clínica, a su vez, no sabe cuántos planes se aceptan ni cuánto trabajo aceptado sigue sin hacerse. Proyecto de portafolio: todos los pacientes son ficticios.",
         solution:
@@ -179,7 +179,7 @@ export const projects: Project[] = [
         title: "Dental Care AI",
         tagline:
           "AI-assisted software for dental clinics: the visit becomes a treatment plan the patient understands, signs and pays for from their phone.",
-        role: "Fullstack Developer · AI Engineering",
+        role: "Fullstack Software AI Engineer",
         problem:
           "In a small dental clinic the plan lives in the dentist's head and on a paper chart. The patient leaves with a number and a vague idea of what it pays for, which is why plans get postponed. The clinic, in turn, has no view of how many plans get accepted or how much accepted work is still undone. Portfolio project: every patient is fictitious.",
         solution:
@@ -330,7 +330,7 @@ export const projects: Project[] = [
         title: "AIRSPACE Wear",
         tagline:
           "Tienda multimarca de tenis, ropa y balones construida alrededor del 3D: giras cada producto, lo pones en tu cuarto con realidad aumentada, vistes un avatar 360° y le preguntas a un estilista con IA.",
-        role: "Fullstack Developer · 3D Web · AI Engineering",
+        role: "Fullstack Software AI Engineer · 3D Web",
         problem:
           "Una foto plana no dice cómo se ve un tenis desde atrás, a tamaño real o puesto con el resto del outfit. El reto era una tienda donde el producto se pueda tocar: girarlo, verlo en tu espacio y probártelo, sin que el 3D vuelva lenta la página ni secuestre el scroll, y que funcione igual en un celular modesto.",
         solution:
@@ -342,7 +342,7 @@ export const projects: Project[] = [
         title: "AIRSPACE Wear",
         tagline:
           "A multi-brand store for sneakers, apparel and soccer balls, built around 3D: turn every product in your hand, place it in your room with AR, dress a 360° avatar and ask an AI stylist what to wear.",
-        role: "Fullstack Developer · 3D Web · AI Engineering",
+        role: "Fullstack Software AI Engineer · 3D Web",
         problem:
           "A flat photo can't tell you how a sneaker looks from behind, at real size or with the rest of your outfit. The challenge was a store where the product can be handled: turned, seen in your space and tried on, without 3D slowing the page down or hijacking the scroll, and working just as well on a modest phone.",
         solution:
@@ -441,7 +441,7 @@ export const projects: Project[] = [
         title: "Bosque Alto",
         tagline:
           "Sitio de venta para un residencial de casas en Santa Tecla: una calle fotorrealista en movimiento, maquetas 3D que se recorren espacio por espacio y un asesor con IA que calcula qué casa puedes pagar.",
-        role: "Fullstack Developer · 3D Web · AI Engineering",
+        role: "Fullstack Software AI Engineer · 3D Web",
         problem:
           "Vender casas que todavía no existen: quien compra necesita verlas, recorrerlas y saber si le alcanza, y un render fijo no responde ninguna de esas preguntas. Proyecto de portafolio: la marca, el inventario y los precios son ficticios.",
         solution:
@@ -453,7 +453,7 @@ export const projects: Project[] = [
         title: "Bosque Alto",
         tagline:
           "Sales site for a residential development in Santa Tecla: a photorealistic street in motion, 3D models you walk through room by room and an AI advisor that works out which house you can afford.",
-        role: "Fullstack Developer · 3D Web · AI Engineering",
+        role: "Fullstack Software AI Engineer · 3D Web",
         problem:
           "Selling houses that don't exist yet: buyers need to see them, walk through them and know whether they can afford them, and a still render answers none of that. Portfolio project: the brand, inventory and prices are fictional.",
         solution:
@@ -569,7 +569,7 @@ export const projects: Project[] = [
         title: "Smart Report AI",
         tagline:
           "Reportes ciudadanos de la vía pública en El Salvador: se reporta por Telegram en menos de un minuto y quien despacha ve los reportes repetidos agrupados, con la evidencia a la vista.",
-        role: "Fullstack Developer · AI Engineering",
+        role: "Fullstack Software AI Engineer",
         problem:
           "Hay dos personas con necesidades opuestas. Quien reporta está parado frente al hueco, con prisa, y no va a instalar una app. Quien despacha mira el sistema ocho horas y su problema no es recibir reportes, sino saber cuáles son el mismo: cuatro fotos del mismo hueco son cuatro órdenes de trabajo para una sola cuadrilla. Y casi nadie construye la parte que sostiene todo lo demás, el aviso de vuelta, sin el cual nadie reporta una segunda vez.",
         solution:
@@ -581,7 +581,7 @@ export const projects: Project[] = [
         title: "Smart Report AI",
         tagline:
           "Citizen reports of street hazards in El Salvador: reporting takes under a minute over Telegram, and dispatchers see duplicate reports already grouped, with the evidence in plain sight.",
-        role: "Fullstack Developer · AI Engineering",
+        role: "Fullstack Software AI Engineer",
         problem:
           "Two people with opposite needs. Whoever reports is standing in front of the pothole, in a hurry, and will not install an app. Whoever dispatches stares at the system eight hours a day, and their problem is not receiving reports but knowing which ones are the same: four photos of one pothole are four work orders for a single crew. And almost nobody builds the piece that holds the rest up (the notification back), without which no one ever reports twice.",
         solution:
@@ -678,7 +678,7 @@ export const projects: Project[] = [
         title: "Waypoint AI",
         tagline:
           "Planificador de viajes conversacional por El Salvador: el modelo traduce la frase del usuario a restricciones y un motor determinista las hace cumplir, sobre lugares y distancias reales.",
-        role: "Fullstack Developer · AI Engineering",
+        role: "Fullstack Software AI Engineer",
         problem:
           "Armar un viaje de varios días exige cruzar a mano lugares, distancias y horarios. Pedírselo directo a un modelo de lenguaje falla justo en lo que importa: «odio madrugar» se vuelve una sugerencia que a veces ignora, y los lugares que devuelve pueden no existir.",
         solution:
@@ -690,7 +690,7 @@ export const projects: Project[] = [
         title: "Waypoint AI",
         tagline:
           "Conversational trip planner for El Salvador: the model turns the user's sentence into constraints and a deterministic engine enforces them, over real places and real distances.",
-        role: "Fullstack Developer · AI Engineering",
+        role: "Fullstack Software AI Engineer",
         problem:
           "Planning a multi-day trip means cross-referencing places, distances and opening hours by hand. Handing the job straight to a language model fails exactly where it matters: “I hate early mornings” becomes a suggestion it sometimes ignores, and the places it returns may not exist.",
         solution:
@@ -833,7 +833,7 @@ export const projects: Project[] = [
         title: "DocuFlow OCR",
         tagline:
           "Convierte facturas escaneadas en datos contables verificables: OCR, extracción con LLM y revisión humana con la confianza de cada campo medida, no supuesta.",
-        role: "Fullstack Developer · AI Engineering",
+        role: "Fullstack Software AI Engineer",
         problem:
           "Una PyME recibe facturas en tres formatos a la vez: PDFs de facturación electrónica, PDFs escaneados y fotos tomadas con el celular. Pasarlas al sistema contable es digitación manual. Automatizarla es fácil de empezar y difícil de terminar, porque tanto el OCR como el modelo se equivocan, y lo hacen sin avisar.",
         solution:
@@ -845,7 +845,7 @@ export const projects: Project[] = [
         title: "DocuFlow OCR",
         tagline:
           "Turns scanned invoices into verifiable accounting data: OCR, LLM extraction and human review with per-field confidence measured, not assumed.",
-        role: "Fullstack Developer · AI Engineering",
+        role: "Fullstack Software AI Engineer",
         problem:
           "A small business receives invoices in three formats at once: e-invoicing PDFs, scanned PDFs and photos taken on a phone. Getting them into the accounting system means manual data entry. Automating it is easy to start and hard to finish, because both the OCR and the model make mistakes, and they make them silently.",
         solution:
@@ -916,7 +916,7 @@ export const projects: Project[] = [
         title: "Asistente IA del portafolio",
         tagline:
           "Un chat dentro de este mismo sitio que responde las preguntas de un reclutador sobre mi experiencia, usando solo el contenido de mi CV y del portafolio. Pruébalo con el robot de la esquina.",
-        role: "Fullstack Developer · AI Engineering",
+        role: "Fullstack Software AI Engineer",
         problem:
           "Un reclutador tiene minutos, no horas: no va a leer un CV completo para saber si alguien ha trabajado con pagos o qué stack domina. Un chat genérico resolvería eso inventando, que es peor que no responder. Y un endpoint público que llama a un modelo es una invitación a abusar de él y a gastar dinero ajeno, así que el asistente tenía que ser útil, honesto sobre lo que no sabe y barato de mantener abierto.",
         solution:
@@ -928,7 +928,7 @@ export const projects: Project[] = [
         title: "Portfolio AI Assistant",
         tagline:
           "A chat inside this very site that answers a recruiter's questions about my background, using only the content of my resume and portfolio. Try it with the robot in the corner.",
-        role: "Fullstack Developer · AI Engineering",
+        role: "Fullstack Software AI Engineer",
         problem:
           "A recruiter has minutes, not hours: they will not read a full resume to find out whether someone has worked with payments or which stack they know. A generic chatbot would answer by making things up, which is worse than not answering. And a public endpoint that calls a model invites abuse and spending someone else's money, so the assistant had to be useful, honest about what it does not know, and cheap to keep open.",
         solution:

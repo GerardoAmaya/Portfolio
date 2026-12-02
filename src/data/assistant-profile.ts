@@ -8,7 +8,7 @@
  */
 export const assistantProfile = `
 PROFESSIONAL SUMMARY
-Full Stack Developer with 4 years of professional experience and 6+ years of coding. Builds products end to end with TypeScript, Node.js, NestJS, Next.js and React, and develops AI applications with Python, FastAPI and the Claude API (Anthropic). At the Government of El Salvador he has built permit portals for the Ministry of National Defense, the Fire Department and municipal governments, integrating 3-D Secure payments, electronic signatures, Gemini-powered AI agents and OWASP-based security testing. Uses AI daily with a clear method: provide solid context, iterate with judgment and review every line before it reaches production.
+Fullstack Software AI Engineer with 4 years of professional experience and 6+ years of coding. Builds products end to end with TypeScript, Node.js, NestJS, Next.js and React, and develops AI applications with Python, FastAPI and the Claude API (Anthropic). At the Government of El Salvador he has built permit portals for the Ministry of National Defense, the Fire Department and municipal governments, integrating 3-D Secure payments, electronic signatures, Gemini-powered AI agents and OWASP-based security testing. Uses AI daily with a clear method: provide solid context, iterate with judgment and review every line before it reaches production.
 
 PROFESSIONAL EXPERIENCE
 Government of El Salvador (San Salvador), Full Stack Developer, Apr 2023 - Present

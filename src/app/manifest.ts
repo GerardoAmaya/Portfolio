@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${site.name} · ${site.role}`,
     short_name: site.name,
     description:
-      "Portafolio de Gerardo Amaya, desarrollador fullstack: proyectos, experiencia y stack.",
+      "Portafolio de Gerardo Amaya, Fullstack Software AI Engineer: proyectos, experiencia y stack.",
     // El sitio no tiene ruta sin locale: entrar por "/" solo provoca un redirect extra
     start_url: `/${routing.defaultLocale}`,
     scope: "/",
