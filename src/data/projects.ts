@@ -71,180 +71,6 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  // Videos grabados del sitio en vivo; las pantallas del demo vienen del README del repo
-  {
-    slug: "hiremind-ai",
-    categories: ["ai", "fullstack"],
-    year: "2026",
-    updatedAt: "2026-12-09",
-    cover: "/projects/hiremind-portada.webp",
-    gallery: [
-      {
-        src: "/projects/hiremind-landing-poster.webp",
-        video: "/projects/hiremind-landing.mp4",
-        alt: {
-          es: "La portada y la entrevista de ejemplo, de la primera pregunta al veredicto",
-          en: "The home page and the sample interview, from the first question to the verdict",
-        },
-      },
-      {
-        src: "/projects/hiremind-sala-voz.webp",
-        alt: {
-          es: "La sala de voz: Lucía, el avatar 3D que conduce la ronda conductual",
-          en: "The voice room: Lucía, the 3D avatar who runs the behavioral round",
-        },
-      },
-      {
-        src: "/projects/hiremind-informe.webp",
-        alt: {
-          es: "El informe: puntaje ponderado por ronda y un veredicto dentro de la banda de ese puntaje",
-          en: "The report: a weighted score per round and a verdict inside that score's band",
-        },
-      },
-      {
-        src: "/projects/hiremind-etapas-poster.webp",
-        video: "/projects/hiremind-etapas.mp4",
-        alt: {
-          es: "Las cinco etapas de la entrevista: voz, reto, calificación, defensa e informe",
-          en: "The five stages of the interview: voice, challenge, grading, defense and report",
-        },
-      },
-      {
-        src: "/projects/hiremind-code-review.webp",
-        alt: {
-          es: "Code review con IA: cada dimensión de la rúbrica cita la línea de código que la respalda",
-          en: "AI code review: every rubric dimension cites the line of code behind it",
-        },
-      },
-      {
-        src: "/projects/hiremind-empleos-poster.webp",
-        video: "/projects/hiremind-empleos.mp4",
-        alt: {
-          es: "La página de empleos de cada empresa, con filtros y el proceso explicado paso a paso",
-          en: "Each company's careers page, with filters and the process explained step by step",
-        },
-      },
-      {
-        src: "/projects/hiremind-panel.webp",
-        alt: {
-          es: "El panel del reclutador, con avisos cuando un candidato avanza",
-          en: "The recruiter dashboard, with notifications when a candidate moves forward",
-        },
-      },
-      {
-        src: "/projects/hiremind-vacante.webp",
-        alt: {
-          es: "Una vacante pública: salario, modalidad, duración del proceso y aplicación en la misma página",
-          en: "A public job posting: salary, work mode, process length and the application on the same page",
-        },
-      },
-      {
-        src: "/projects/hiremind-movil.webp",
-        alt: {
-          es: "En el celular: portada, entrevista de ejemplo y página de empleos",
-          en: "On phones: home, sample interview and careers page",
-        },
-      },
-    ],
-    stack: [
-      "Next.js",
-      "NestJS",
-      "TypeScript",
-      "Prisma",
-      "PostgreSQL",
-      "Claude AI",
-      "Gemini Live",
-      "three.js",
-      "GitHub Actions",
-      "Google Cloud Run",
-      "Cloudflare R2",
-      "Vercel",
-    ],
-    repoUrl: "https://github.com/GerardoAmaya/hiremind",
-    liveUrl: "https://hiremind-gamaya.vercel.app",
-    extraLinks: [
-      {
-        href: "https://hiremind-gamaya.vercel.app/careers/techteam-solutions",
-        label: {
-          es: "Ver la página de empleos",
-          en: "See the careers page",
-        },
-      },
-    ],
-    featured: true,
-    i18n: {
-      es: {
-        title: "HireMind AI",
-        tagline:
-          "Entrevistas técnicas conducidas por IA de punta a punta: una ronda por voz con un avatar 3D, un reto real con tests ocultos, code review, defensa del propio código y un informe donde cada puntaje cita su evidencia.",
-        role: "Fullstack Software AI Engineer",
-        problem:
-          "Una entrevista técnica consume horas de gente senior y aun así termina en opiniones: cada entrevistador pregunta distinto, el reto se califica a ojo y el informe no dice de dónde salió cada nota. El reto era automatizar el proceso completo sin perder el rigor: que cada puntaje se pueda rastrear hasta una línea de código, un test o un minuto del audio, y que la decisión final siga siendo de una persona.",
-        solution:
-          "El reclutador crea la vacante con un asistente de 4 pasos y envía un link; el resto lo conduce la IA. Lucía, un avatar 3D, hace la ronda conductual voz a voz sobre Gemini Live, a través de un gateway WebSocket propio que protege la llave y el prompt, con subtítulos y un modo 2D si no hay WebGL. La evaluación se hace después, sobre la transcripción completa, y cada cita debe aparecer textual en ella. Para el reto de 1 hora, Claude genera 3 historias de usuario, los tests ocultos y una solución de referencia, y el reto solo se publica si los tests pasan con la referencia y fallan con la plantilla vacía. Una GitHub App crea el repo privado del candidato; los tests viven cifrados en R2 y corren en GitHub Actions, que firma el resultado. El code review de la IA tiene que apuntar a una línea real del diff: lo que no se puede verificar se descarta. Después otro avatar defiende el trabajo con el candidato y resalta en pantalla las líneas de las que habla. El informe da un puntaje ponderado y un veredicto que la IA solo puede elegir dentro de la banda de su puntaje; una persona decide al final y puede ajustarlo, con historial. El mismo motor califica puestos de QA, producto, RRHH, contabilidad y auditoría con un caso en Excel o un entregable escrito. Monorepo con Next.js 16, NestJS, Prisma 7 y PostgreSQL en Neon.",
-        outcome:
-          "En línea, en español e inglés: la web en Vercel, la API y la voz en Cloud Run. El demo abre una empresa de ejemplo con una entrevista completa ya calificada, sin registro, y cada empresa tiene su página de empleos con su marca. Es multiempresa: cada consulta pasa por row level security en PostgreSQL además del filtro de la aplicación. Cada PR corre una batería de 31 controles mapeados al OWASP Top 10 y al OWASP API Security Top 10 contra el stack real. Corre en capas gratuitas: lo único de pago por uso es la API de Claude, con tope mensual, cuotas por empresa y un cortacircuitos que pasa a un modelo de respaldo. El candidato da su consentimiento antes de que se grabe y puede borrar sus datos desde su propio link.",
-      },
-      en: {
-        title: "HireMind AI",
-        tagline:
-          "Technical interviews run by AI end to end: a voice round with a 3D avatar, a real challenge graded by hidden tests, code review, a defense of the candidate's own code and a report where every score cites its evidence.",
-        role: "Fullstack Software AI Engineer",
-        problem:
-          "A technical interview takes hours from senior people and still ends in opinions: every interviewer asks something different, the challenge is graded by eye and the report doesn't say where each score came from. The challenge was to automate the whole process without losing rigor: every score traceable to a line of code, a test or a minute of audio, with the final decision still made by a person.",
-        solution:
-          "The recruiter creates the job with a 4-step wizard and sends a link; the AI runs the rest. Lucía, a 3D avatar, holds the behavioral round voice to voice on Gemini Live, through a custom WebSocket gateway that protects the key and the prompt, with captions and a 2D mode when there is no WebGL. The evaluation happens afterwards, over the full transcript, and every quote must appear in it word for word. For the 1-hour challenge, Claude generates 3 user stories, the hidden tests and a reference solution, and the challenge is only published if the tests pass with the reference and fail with the empty template. A GitHub App creates the candidate's private repo; the tests live encrypted in R2 and run in GitHub Actions, which signs the result. The AI code review has to point to a real line of the diff: anything that can't be verified is dropped. Then another avatar defends the work with the candidate and highlights on screen the lines it is talking about. The report gives a weighted score and a verdict the AI can only pick inside its score's band; a person decides in the end and can adjust it, with history. The same engine grades QA, product, HR, accounting and audit roles with an Excel case or a written deliverable. A monorepo with Next.js 16, NestJS, Prisma 7 and PostgreSQL on Neon.",
-        outcome:
-          "Live, in Spanish and English: the web on Vercel, the API and voice on Cloud Run. The demo opens a sample company with a full interview already graded, no sign-up, and every company gets its own branded careers page. It is multi-tenant: every query goes through row level security in PostgreSQL on top of the application filter. Every PR runs a suite of 31 controls mapped to the OWASP Top 10 and the OWASP API Security Top 10 against the real stack. It runs on free tiers: the only pay-per-use piece is the Claude API, with a monthly cap, per-company quotas and a circuit breaker that falls back to another model. The candidate consents before anything is recorded and can delete their data from their own link.",
-      },
-    },
-    brief: {
-      es: {
-        problem:
-          "Una entrevista técnica gasta horas de gente senior y termina en opiniones: el informe no dice de dónde salió cada nota.",
-        solution: {
-          lead: "La IA conduce la entrevista completa, de la ronda por voz al informe, y cada puntaje cita su evidencia.",
-          points: [
-            "Ronda conductual voz a voz con un avatar 3D sobre Gemini Live.",
-            "Reto de **1 hora** con tests ocultos validados contra una solución de referencia.",
-            "Code review que debe citar una línea real del diff, o se descarta.",
-            "Veredicto dentro de la banda del puntaje; una persona decide al final.",
-          ],
-        },
-        outcome: {
-          lead: "En línea en Vercel y Cloud Run, en español e inglés, con un demo que no pide registro.",
-          points: [
-            "**31** controles mapeados a OWASP corren en cada PR contra el stack real.",
-            "Multiempresa: row level security en PostgreSQL además del filtro de la aplicación.",
-            "Corre en capas gratuitas; el gasto en Claude tiene tope mensual y cortacircuitos.",
-            "El mismo motor califica QA, producto, RRHH, contabilidad y auditoría.",
-          ],
-        },
-      },
-      en: {
-        problem:
-          "A technical interview takes hours from senior people and ends in opinions: the report doesn't say where each score came from.",
-        solution: {
-          lead: "The AI runs the whole interview, from the voice round to the report, and every score cites its evidence.",
-          points: [
-            "A voice-to-voice behavioral round with a 3D avatar on Gemini Live.",
-            "A **1-hour** challenge with hidden tests validated against a reference solution.",
-            "A code review that must cite a real diff line, or it is dropped.",
-            "A verdict inside the score's band; a person decides in the end.",
-          ],
-        },
-        outcome: {
-          lead: "Live on Vercel and Cloud Run, in Spanish and English, with a demo that needs no sign-up.",
-          points: [
-            "**31** controls mapped to OWASP run on every PR against the real stack.",
-            "Multi-tenant: row level security in PostgreSQL on top of the application filter.",
-            "Runs on free tiers; Claude spend has a monthly cap and a circuit breaker.",
-            "The same engine grades QA, product, HR, accounting and audit roles.",
-          ],
-        },
-      },
-    },
-  },
   {
     slug: "dental-care-ai",
     categories: ["ai", "fullstack"],
@@ -575,6 +401,335 @@ export const projects: Project[] = [
             "Payment with Stripe's **4242** test card: no real money moves.",
             "Security review against the **OWASP Top 10**, with regression tests.",
             "3D models optimized by a custom pipeline, with every license credited.",
+          ],
+        },
+      },
+    },
+  },
+  {
+    slug: "docu-flow",
+    categories: ["ai", "fullstack"],
+    updatedAt: "2026-12-02",
+    year: "2026",
+    cover: "/projects/docu-flow-portada.webp",
+    gallery: [
+      {
+        src: "/projects/docu-flow-landing-poster.webp",
+        video: "/projects/docu-flow-landing.mp4",
+        alt: {
+          es: "La portada: una factura de ejemplo se lee campo por campo y lo dudoso queda marcado",
+          en: "The home page: a sample invoice is read field by field and anything doubtful gets flagged",
+        },
+      },
+      {
+        src: "/projects/docu-flow-revision-poster.webp",
+        video: "/projects/docu-flow-revision.mp4",
+        alt: {
+          es: "Revisión de una foto degradada: la lupa muestra de dónde salió el proveedor, se corrige y queda verificado",
+          en: "Reviewing a degraded photo: the lens shows where the vendor came from, it gets corrected and verified",
+        },
+      },
+      {
+        src: "/projects/docu-flow-analista-poster.webp",
+        video: "/projects/docu-flow-analista.mp4",
+        alt: {
+          es: "El Analista IA responde el mes con más facturación con cifras exactas sacadas de SQL, y su gráfico",
+          en: "The AI analyst answers which month billed the most, with exact SQL figures and a chart",
+        },
+      },
+      {
+        src: "/projects/docu-flow-panel.webp",
+        alt: {
+          es: "El panel: total facturado, documentos que pasaron sin revisión y lo que espera confirmación",
+          en: "The dashboard: total billed, documents that passed without review and what awaits confirmation",
+        },
+      },
+      {
+        src: "/projects/docu-flow-categorias.webp",
+        alt: {
+          es: "Gasto por categoría: cada factura se clasifica en la misma llamada que la lee",
+          en: "Spending by category: each invoice is classified in the same call that reads it",
+        },
+      },
+      {
+        src: "/projects/docu-flow-proveedores.webp",
+        alt: {
+          es: "Mapa de proveedores: las variantes de un mismo nombre se unifican antes de sumar",
+          en: "Vendor map: variants of the same name are merged before adding up",
+        },
+      },
+      {
+        src: "/projects/docu-flow-excel.webp",
+        alt: {
+          es: "El Excel exportado: resumen con gráficos nativos y totales que se recalculan",
+          en: "The exported Excel file: a summary with native charts and totals that recalculate",
+        },
+      },
+      {
+        src: "/projects/docu-flow-movil.webp",
+        alt: {
+          es: "En el celular: revisión con lupa, calendario de gasto y categorías en tema oscuro",
+          en: "On phones: review with the lens, a spending calendar and categories in dark mode",
+        },
+      },
+    ],
+    stack: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "pgvector",
+      "Celery",
+      "Claude AI",
+      "Next.js",
+      "Docker",
+      "Google Cloud",
+      "Vercel",
+    ],
+    repoUrl: "https://github.com/GerardoAmaya/docu-flow",
+    liveUrl: "https://docu-flow-nine-xi.vercel.app",
+    featured: true,
+    i18n: {
+      es: {
+        title: "DocuFlow OCR",
+        tagline:
+          "Convierte facturas escaneadas en datos contables verificables: OCR, extracción con LLM y revisión humana con la confianza de cada campo medida, no supuesta.",
+        role: "Fullstack Software AI Engineer",
+        problem:
+          "Una PyME recibe facturas en tres formatos a la vez: PDFs de facturación electrónica, PDFs escaneados y fotos tomadas con el celular. Pasarlas al sistema contable es digitación manual. Automatizarla es fácil de empezar y difícil de terminar, porque tanto el OCR como el modelo se equivocan, y lo hacen sin avisar.",
+        solution:
+          "Construí un pipeline asíncrono con Celery y Redis en el que cada campo extraído lleva su score de confianza y su procedencia: los que no superan el umbral entran a una cola de revisión humana en lugar de contaminar la base. Tesseract con preprocesamiento OpenCV para las fotos con sombra, Claude Haiku 4.5 para la extracción y Claude Sonnet 5 para las respuestas, y PostgreSQL 16 con pgvector para guardar datos estructurados y vectores en un solo motor. El chat separa las preguntas semánticas, que van por búsqueda híbrida y RAG con citas a la página exacta, de las de agregación, que van por SQL: un recuperador top-k solo ve una muestra del corpus y respondería con seguridad sobre un subconjunto. Medido: el RAG sumó $1,298.96 con las 7 facturas que le tocó ver, y el total real sobre las 12 es $1,881.06. Por eso las cifras las responde el Analista IA del panel (Claude Haiku 5.5 con tool use), que elige entre consultas SQL fijas y redacta con lo que devuelven. Cada factura se clasifica en una categoría de gasto en la misma llamada que la lee, las variantes de un proveedor se unifican por trigramas antes de sumar, las facturas electrónicas de Hacienda (DTE) entran como JSON sin OCR ni modelo, y todo se descarga en un Excel con resumen, gráficos y totales que se recalculan. Las cuentas entran con Google por invitación, cada una en su propio espacio, con cupos que ajusta el admin.",
+        outcome:
+          "Medido sobre 120 campos con etiquetas de referencia: 93.3% de exactitud cuando el sistema responde y apenas 1.7% de fallos silenciosos, a un costo de 0.0045 USD por documento. Ante documentos ilegibles se abstiene en lugar de inventar, y lo que no resuelve queda en la cola de revisión. Demo pública en Vercel, sin registro y en español e inglés, con 12 facturas ya procesadas; la API corre en una máquina e2-micro de Google Cloud.",
+      },
+      en: {
+        title: "DocuFlow OCR",
+        tagline:
+          "Turns scanned invoices into verifiable accounting data: OCR, LLM extraction and human review with per-field confidence measured, not assumed.",
+        role: "Fullstack Software AI Engineer",
+        problem:
+          "A small business receives invoices in three formats at once: e-invoicing PDFs, scanned PDFs and photos taken on a phone. Getting them into the accounting system means manual data entry. Automating it is easy to start and hard to finish, because both the OCR and the model make mistakes, and they make them silently.",
+        solution:
+          "Built an async pipeline on Celery and Redis where every extracted field carries its confidence score and provenance: anything below the threshold goes to a human review queue instead of polluting the database. Tesseract with OpenCV preprocessing for shadowed phone photos, Claude Haiku 4.5 for extraction and Claude Sonnet 5 for answers, and PostgreSQL 16 with pgvector to keep structured data and embeddings in a single engine. The chat splits semantic questions, answered through hybrid search and RAG with citations to the exact page, from aggregation questions, answered with SQL: a top-k retriever only ever sees a sample of the corpus and would answer confidently about a subset. Measured: RAG added up $1,298.96 from the 7 invoices it happened to see, while the real total across all 12 is $1,881.06. So figures are answered by the dashboard's AI analyst (Claude Haiku 5.5 with tool use), which picks among fixed SQL queries and writes from what they return. Each invoice is classified into a spending category in the same call that reads it, variants of a vendor name are merged by trigram similarity before adding up, Salvadoran e-invoices (DTE) come in as JSON with no OCR or model, and everything downloads as an Excel file with a summary, charts and totals that recalculate. Accounts sign in with Google by invitation, each in its own workspace, with quotas the admin sets.",
+        outcome:
+          "Measured across 120 fields against ground-truth labels: 93.3% accuracy when the system answers and just 1.7% silent failures, at 0.0045 USD per document. Faced with illegible documents it abstains rather than inventing, and whatever it cannot resolve lands in the review queue. Public demo on Vercel, no sign-up, in Spanish and English, with 12 invoices already processed; the API runs on a Google Cloud e2-micro machine.",
+      },
+    },
+    brief: {
+      es: {
+        problem:
+          "Una PyME recibe facturas en tres formatos y las pasa a mano al sistema contable; automatizarlo cuesta terminarlo, porque el OCR y el modelo se equivocan sin avisar.",
+        solution: {
+          lead: "Un pipeline asíncrono con Celery y Redis en el que cada campo lleva su confianza y procedencia, y lo que no supera el umbral va a revisión humana.",
+          points: [
+            "Claude Haiku 4.5 extrae; el Analista IA responde las cifras con consultas SQL fijas.",
+            "Categorías de gasto, proveedores unificados, facturas DTE de Hacienda y Excel.",
+            "PostgreSQL 16 con pgvector: datos estructurados y vectores en un solo motor.",
+            "Preguntas semánticas por RAG, citando la página exacta; las de agregación, por SQL.",
+          ],
+        },
+        outcome: {
+          lead: "Medido sobre 120 campos con etiquetas de referencia.",
+          points: [
+            "**93.3%** de exactitud cuando el sistema responde.",
+            "Apenas **1.7%** de fallos silenciosos.",
+            "**0.0045 USD** por documento.",
+            "El RAG solo sumó **$1,298.96**; con SQL, el total real es **$1,881.06**.",
+          ],
+        },
+      },
+      en: {
+        problem:
+          "A small business receives invoices in three formats and keys them in by hand; automating it is hard to finish because both OCR and model make mistakes silently.",
+        solution: {
+          lead: "An async pipeline on Celery and Redis where every field carries its confidence and provenance, and anything below the threshold goes to human review.",
+          points: [
+            "Claude Haiku 4.5 extracts; the AI analyst answers figures with fixed SQL queries.",
+            "Spending categories, merged vendors, Salvadoran DTE e-invoices and Excel export.",
+            "PostgreSQL 16 with pgvector: structured data and embeddings in a single engine.",
+            "Semantic questions go through RAG citing the exact page; aggregation questions, through SQL.",
+          ],
+        },
+        outcome: {
+          lead: "Measured across 120 fields against ground-truth labels.",
+          points: [
+            "**93.3%** accuracy when the system answers.",
+            "Just **1.7%** silent failures.",
+            "**0.0045 USD** per document.",
+            "RAG alone added up **$1,298.96**; with SQL, the real total is **$1,881.06**.",
+          ],
+        },
+      },
+    },
+  },
+  // Videos grabados del sitio en vivo; las pantallas del demo vienen del README del repo
+  {
+    slug: "hiremind-ai",
+    categories: ["ai", "fullstack"],
+    year: "2026",
+    updatedAt: "2026-12-09",
+    cover: "/projects/hiremind-portada.webp",
+    gallery: [
+      {
+        src: "/projects/hiremind-landing-poster.webp",
+        video: "/projects/hiremind-landing.mp4",
+        alt: {
+          es: "La portada y la entrevista de ejemplo, de la primera pregunta al veredicto",
+          en: "The home page and the sample interview, from the first question to the verdict",
+        },
+      },
+      {
+        src: "/projects/hiremind-sala-voz.webp",
+        alt: {
+          es: "La sala de voz: Lucía, el avatar 3D que conduce la ronda conductual",
+          en: "The voice room: Lucía, the 3D avatar who runs the behavioral round",
+        },
+      },
+      {
+        src: "/projects/hiremind-informe.webp",
+        alt: {
+          es: "El informe: puntaje ponderado por ronda y un veredicto dentro de la banda de ese puntaje",
+          en: "The report: a weighted score per round and a verdict inside that score's band",
+        },
+      },
+      {
+        src: "/projects/hiremind-etapas-poster.webp",
+        video: "/projects/hiremind-etapas.mp4",
+        alt: {
+          es: "Las cinco etapas de la entrevista: voz, reto, calificación, defensa e informe",
+          en: "The five stages of the interview: voice, challenge, grading, defense and report",
+        },
+      },
+      {
+        src: "/projects/hiremind-code-review.webp",
+        alt: {
+          es: "Code review con IA: cada dimensión de la rúbrica cita la línea de código que la respalda",
+          en: "AI code review: every rubric dimension cites the line of code behind it",
+        },
+      },
+      {
+        src: "/projects/hiremind-empleos-poster.webp",
+        video: "/projects/hiremind-empleos.mp4",
+        alt: {
+          es: "La página de empleos de cada empresa, con filtros y el proceso explicado paso a paso",
+          en: "Each company's careers page, with filters and the process explained step by step",
+        },
+      },
+      {
+        src: "/projects/hiremind-panel.webp",
+        alt: {
+          es: "El panel del reclutador, con avisos cuando un candidato avanza",
+          en: "The recruiter dashboard, with notifications when a candidate moves forward",
+        },
+      },
+      {
+        src: "/projects/hiremind-vacante.webp",
+        alt: {
+          es: "Una vacante pública: salario, modalidad, duración del proceso y aplicación en la misma página",
+          en: "A public job posting: salary, work mode, process length and the application on the same page",
+        },
+      },
+      {
+        src: "/projects/hiremind-movil.webp",
+        alt: {
+          es: "En el celular: portada, entrevista de ejemplo y página de empleos",
+          en: "On phones: home, sample interview and careers page",
+        },
+      },
+    ],
+    stack: [
+      "Next.js",
+      "NestJS",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Claude AI",
+      "Gemini Live",
+      "three.js",
+      "GitHub Actions",
+      "Google Cloud Run",
+      "Cloudflare R2",
+      "Vercel",
+    ],
+    repoUrl: "https://github.com/GerardoAmaya/hiremind",
+    liveUrl: "https://hiremind-gamaya.vercel.app",
+    extraLinks: [
+      {
+        href: "https://hiremind-gamaya.vercel.app/careers/techteam-solutions",
+        label: {
+          es: "Ver la página de empleos",
+          en: "See the careers page",
+        },
+      },
+    ],
+    featured: true,
+    i18n: {
+      es: {
+        title: "HireMind AI",
+        tagline:
+          "Entrevistas técnicas conducidas por IA de punta a punta: una ronda por voz con un avatar 3D, un reto real con tests ocultos, code review, defensa del propio código y un informe donde cada puntaje cita su evidencia.",
+        role: "Fullstack Software AI Engineer",
+        problem:
+          "Una entrevista técnica consume horas de gente senior y aun así termina en opiniones: cada entrevistador pregunta distinto, el reto se califica a ojo y el informe no dice de dónde salió cada nota. El reto era automatizar el proceso completo sin perder el rigor: que cada puntaje se pueda rastrear hasta una línea de código, un test o un minuto del audio, y que la decisión final siga siendo de una persona.",
+        solution:
+          "El reclutador crea la vacante con un asistente de 4 pasos y envía un link; el resto lo conduce la IA. Lucía, un avatar 3D, hace la ronda conductual voz a voz sobre Gemini Live, a través de un gateway WebSocket propio que protege la llave y el prompt, con subtítulos y un modo 2D si no hay WebGL. La evaluación se hace después, sobre la transcripción completa, y cada cita debe aparecer textual en ella. Para el reto de 1 hora, Claude genera 3 historias de usuario, los tests ocultos y una solución de referencia, y el reto solo se publica si los tests pasan con la referencia y fallan con la plantilla vacía. Una GitHub App crea el repo privado del candidato; los tests viven cifrados en R2 y corren en GitHub Actions, que firma el resultado. El code review de la IA tiene que apuntar a una línea real del diff: lo que no se puede verificar se descarta. Después otro avatar defiende el trabajo con el candidato y resalta en pantalla las líneas de las que habla. El informe da un puntaje ponderado y un veredicto que la IA solo puede elegir dentro de la banda de su puntaje; una persona decide al final y puede ajustarlo, con historial. El mismo motor califica puestos de QA, producto, RRHH, contabilidad y auditoría con un caso en Excel o un entregable escrito. Monorepo con Next.js 16, NestJS, Prisma 7 y PostgreSQL en Neon.",
+        outcome:
+          "En línea, en español e inglés: la web en Vercel, la API y la voz en Cloud Run. El demo abre una empresa de ejemplo con una entrevista completa ya calificada, sin registro, y cada empresa tiene su página de empleos con su marca. Es multiempresa: cada consulta pasa por row level security en PostgreSQL además del filtro de la aplicación. Cada PR corre una batería de 31 controles mapeados al OWASP Top 10 y al OWASP API Security Top 10 contra el stack real. Corre en capas gratuitas: lo único de pago por uso es la API de Claude, con tope mensual, cuotas por empresa y un cortacircuitos que pasa a un modelo de respaldo. El candidato da su consentimiento antes de que se grabe y puede borrar sus datos desde su propio link.",
+      },
+      en: {
+        title: "HireMind AI",
+        tagline:
+          "Technical interviews run by AI end to end: a voice round with a 3D avatar, a real challenge graded by hidden tests, code review, a defense of the candidate's own code and a report where every score cites its evidence.",
+        role: "Fullstack Software AI Engineer",
+        problem:
+          "A technical interview takes hours from senior people and still ends in opinions: every interviewer asks something different, the challenge is graded by eye and the report doesn't say where each score came from. The challenge was to automate the whole process without losing rigor: every score traceable to a line of code, a test or a minute of audio, with the final decision still made by a person.",
+        solution:
+          "The recruiter creates the job with a 4-step wizard and sends a link; the AI runs the rest. Lucía, a 3D avatar, holds the behavioral round voice to voice on Gemini Live, through a custom WebSocket gateway that protects the key and the prompt, with captions and a 2D mode when there is no WebGL. The evaluation happens afterwards, over the full transcript, and every quote must appear in it word for word. For the 1-hour challenge, Claude generates 3 user stories, the hidden tests and a reference solution, and the challenge is only published if the tests pass with the reference and fail with the empty template. A GitHub App creates the candidate's private repo; the tests live encrypted in R2 and run in GitHub Actions, which signs the result. The AI code review has to point to a real line of the diff: anything that can't be verified is dropped. Then another avatar defends the work with the candidate and highlights on screen the lines it is talking about. The report gives a weighted score and a verdict the AI can only pick inside its score's band; a person decides in the end and can adjust it, with history. The same engine grades QA, product, HR, accounting and audit roles with an Excel case or a written deliverable. A monorepo with Next.js 16, NestJS, Prisma 7 and PostgreSQL on Neon.",
+        outcome:
+          "Live, in Spanish and English: the web on Vercel, the API and voice on Cloud Run. The demo opens a sample company with a full interview already graded, no sign-up, and every company gets its own branded careers page. It is multi-tenant: every query goes through row level security in PostgreSQL on top of the application filter. Every PR runs a suite of 31 controls mapped to the OWASP Top 10 and the OWASP API Security Top 10 against the real stack. It runs on free tiers: the only pay-per-use piece is the Claude API, with a monthly cap, per-company quotas and a circuit breaker that falls back to another model. The candidate consents before anything is recorded and can delete their data from their own link.",
+      },
+    },
+    brief: {
+      es: {
+        problem:
+          "Una entrevista técnica gasta horas de gente senior y termina en opiniones: el informe no dice de dónde salió cada nota.",
+        solution: {
+          lead: "La IA conduce la entrevista completa, de la ronda por voz al informe, y cada puntaje cita su evidencia.",
+          points: [
+            "Ronda conductual voz a voz con un avatar 3D sobre Gemini Live.",
+            "Reto de **1 hora** con tests ocultos validados contra una solución de referencia.",
+            "Code review que debe citar una línea real del diff, o se descarta.",
+            "Veredicto dentro de la banda del puntaje; una persona decide al final.",
+          ],
+        },
+        outcome: {
+          lead: "En línea en Vercel y Cloud Run, en español e inglés, con un demo que no pide registro.",
+          points: [
+            "**31** controles mapeados a OWASP corren en cada PR contra el stack real.",
+            "Multiempresa: row level security en PostgreSQL además del filtro de la aplicación.",
+            "Corre en capas gratuitas; el gasto en Claude tiene tope mensual y cortacircuitos.",
+            "El mismo motor califica QA, producto, RRHH, contabilidad y auditoría.",
+          ],
+        },
+      },
+      en: {
+        problem:
+          "A technical interview takes hours from senior people and ends in opinions: the report doesn't say where each score came from.",
+        solution: {
+          lead: "The AI runs the whole interview, from the voice round to the report, and every score cites its evidence.",
+          points: [
+            "A voice-to-voice behavioral round with a 3D avatar on Gemini Live.",
+            "A **1-hour** challenge with hidden tests validated against a reference solution.",
+            "A code review that must cite a real diff line, or it is dropped.",
+            "A verdict inside the score's band; a person decides in the end.",
+          ],
+        },
+        outcome: {
+          lead: "Live on Vercel and Cloud Run, in Spanish and English, with a demo that needs no sign-up.",
+          points: [
+            "**31** controls mapped to OWASP run on every PR against the real stack.",
+            "Multi-tenant: row level security in PostgreSQL on top of the application filter.",
+            "Runs on free tiers; Claude spend has a monthly cap and a circuit breaker.",
+            "The same engine grades QA, product, HR, accounting and audit roles.",
           ],
         },
       },
@@ -969,161 +1124,6 @@ export const projects: Project[] = [
             "**Zero** out of 240 stops outside opening or daylight hours.",
             "Detour factor and speeds measured against **812 real pairs**, not picked by feel.",
             "Catalog of **5,786 active places**; 743 backend tests and 55 on the frontend.",
-          ],
-        },
-      },
-    },
-  },
-  {
-    slug: "docu-flow",
-    categories: ["ai", "fullstack"],
-    updatedAt: "2026-12-02",
-    year: "2026",
-    cover: "/projects/docu-flow-portada.webp",
-    gallery: [
-      {
-        src: "/projects/docu-flow-landing-poster.webp",
-        video: "/projects/docu-flow-landing.mp4",
-        alt: {
-          es: "La portada: una factura de ejemplo se lee campo por campo y lo dudoso queda marcado",
-          en: "The home page: a sample invoice is read field by field and anything doubtful gets flagged",
-        },
-      },
-      {
-        src: "/projects/docu-flow-revision-poster.webp",
-        video: "/projects/docu-flow-revision.mp4",
-        alt: {
-          es: "Revisión de una foto degradada: la lupa muestra de dónde salió el proveedor, se corrige y queda verificado",
-          en: "Reviewing a degraded photo: the lens shows where the vendor came from, it gets corrected and verified",
-        },
-      },
-      {
-        src: "/projects/docu-flow-analista-poster.webp",
-        video: "/projects/docu-flow-analista.mp4",
-        alt: {
-          es: "El Analista IA responde el mes con más facturación con cifras exactas sacadas de SQL, y su gráfico",
-          en: "The AI analyst answers which month billed the most, with exact SQL figures and a chart",
-        },
-      },
-      {
-        src: "/projects/docu-flow-panel.webp",
-        alt: {
-          es: "El panel: total facturado, documentos que pasaron sin revisión y lo que espera confirmación",
-          en: "The dashboard: total billed, documents that passed without review and what awaits confirmation",
-        },
-      },
-      {
-        src: "/projects/docu-flow-categorias.webp",
-        alt: {
-          es: "Gasto por categoría: cada factura se clasifica en la misma llamada que la lee",
-          en: "Spending by category: each invoice is classified in the same call that reads it",
-        },
-      },
-      {
-        src: "/projects/docu-flow-proveedores.webp",
-        alt: {
-          es: "Mapa de proveedores: las variantes de un mismo nombre se unifican antes de sumar",
-          en: "Vendor map: variants of the same name are merged before adding up",
-        },
-      },
-      {
-        src: "/projects/docu-flow-excel.webp",
-        alt: {
-          es: "El Excel exportado: resumen con gráficos nativos y totales que se recalculan",
-          en: "The exported Excel file: a summary with native charts and totals that recalculate",
-        },
-      },
-      {
-        src: "/projects/docu-flow-movil.webp",
-        alt: {
-          es: "En el celular: revisión con lupa, calendario de gasto y categorías en tema oscuro",
-          en: "On phones: review with the lens, a spending calendar and categories in dark mode",
-        },
-      },
-    ],
-    stack: [
-      "Python",
-      "FastAPI",
-      "PostgreSQL",
-      "pgvector",
-      "Celery",
-      "Claude AI",
-      "Next.js",
-      "Docker",
-      "Google Cloud",
-      "Vercel",
-    ],
-    repoUrl: "https://github.com/GerardoAmaya/docu-flow",
-    liveUrl: "https://docu-flow-nine-xi.vercel.app",
-    featured: true,
-    i18n: {
-      es: {
-        title: "DocuFlow OCR",
-        tagline:
-          "Convierte facturas escaneadas en datos contables verificables: OCR, extracción con LLM y revisión humana con la confianza de cada campo medida, no supuesta.",
-        role: "Fullstack Software AI Engineer",
-        problem:
-          "Una PyME recibe facturas en tres formatos a la vez: PDFs de facturación electrónica, PDFs escaneados y fotos tomadas con el celular. Pasarlas al sistema contable es digitación manual. Automatizarla es fácil de empezar y difícil de terminar, porque tanto el OCR como el modelo se equivocan, y lo hacen sin avisar.",
-        solution:
-          "Construí un pipeline asíncrono con Celery y Redis en el que cada campo extraído lleva su score de confianza y su procedencia: los que no superan el umbral entran a una cola de revisión humana en lugar de contaminar la base. Tesseract con preprocesamiento OpenCV para las fotos con sombra, Claude Haiku 4.5 para la extracción y Claude Sonnet 5 para las respuestas, y PostgreSQL 16 con pgvector para guardar datos estructurados y vectores en un solo motor. El chat separa las preguntas semánticas, que van por búsqueda híbrida y RAG con citas a la página exacta, de las de agregación, que van por SQL: un recuperador top-k solo ve una muestra del corpus y respondería con seguridad sobre un subconjunto. Medido: el RAG sumó $1,298.96 con las 7 facturas que le tocó ver, y el total real sobre las 12 es $1,881.06. Por eso las cifras las responde el Analista IA del panel (Claude Haiku 5.5 con tool use), que elige entre consultas SQL fijas y redacta con lo que devuelven. Cada factura se clasifica en una categoría de gasto en la misma llamada que la lee, las variantes de un proveedor se unifican por trigramas antes de sumar, las facturas electrónicas de Hacienda (DTE) entran como JSON sin OCR ni modelo, y todo se descarga en un Excel con resumen, gráficos y totales que se recalculan. Las cuentas entran con Google por invitación, cada una en su propio espacio, con cupos que ajusta el admin.",
-        outcome:
-          "Medido sobre 120 campos con etiquetas de referencia: 93.3% de exactitud cuando el sistema responde y apenas 1.7% de fallos silenciosos, a un costo de 0.0045 USD por documento. Ante documentos ilegibles se abstiene en lugar de inventar, y lo que no resuelve queda en la cola de revisión. Demo pública en Vercel, sin registro y en español e inglés, con 12 facturas ya procesadas; la API corre en una máquina e2-micro de Google Cloud.",
-      },
-      en: {
-        title: "DocuFlow OCR",
-        tagline:
-          "Turns scanned invoices into verifiable accounting data: OCR, LLM extraction and human review with per-field confidence measured, not assumed.",
-        role: "Fullstack Software AI Engineer",
-        problem:
-          "A small business receives invoices in three formats at once: e-invoicing PDFs, scanned PDFs and photos taken on a phone. Getting them into the accounting system means manual data entry. Automating it is easy to start and hard to finish, because both the OCR and the model make mistakes, and they make them silently.",
-        solution:
-          "Built an async pipeline on Celery and Redis where every extracted field carries its confidence score and provenance: anything below the threshold goes to a human review queue instead of polluting the database. Tesseract with OpenCV preprocessing for shadowed phone photos, Claude Haiku 4.5 for extraction and Claude Sonnet 5 for answers, and PostgreSQL 16 with pgvector to keep structured data and embeddings in a single engine. The chat splits semantic questions, answered through hybrid search and RAG with citations to the exact page, from aggregation questions, answered with SQL: a top-k retriever only ever sees a sample of the corpus and would answer confidently about a subset. Measured: RAG added up $1,298.96 from the 7 invoices it happened to see, while the real total across all 12 is $1,881.06. So figures are answered by the dashboard's AI analyst (Claude Haiku 5.5 with tool use), which picks among fixed SQL queries and writes from what they return. Each invoice is classified into a spending category in the same call that reads it, variants of a vendor name are merged by trigram similarity before adding up, Salvadoran e-invoices (DTE) come in as JSON with no OCR or model, and everything downloads as an Excel file with a summary, charts and totals that recalculate. Accounts sign in with Google by invitation, each in its own workspace, with quotas the admin sets.",
-        outcome:
-          "Measured across 120 fields against ground-truth labels: 93.3% accuracy when the system answers and just 1.7% silent failures, at 0.0045 USD per document. Faced with illegible documents it abstains rather than inventing, and whatever it cannot resolve lands in the review queue. Public demo on Vercel, no sign-up, in Spanish and English, with 12 invoices already processed; the API runs on a Google Cloud e2-micro machine.",
-      },
-    },
-    brief: {
-      es: {
-        problem:
-          "Una PyME recibe facturas en tres formatos y las pasa a mano al sistema contable; automatizarlo cuesta terminarlo, porque el OCR y el modelo se equivocan sin avisar.",
-        solution: {
-          lead: "Un pipeline asíncrono con Celery y Redis en el que cada campo lleva su confianza y procedencia, y lo que no supera el umbral va a revisión humana.",
-          points: [
-            "Claude Haiku 4.5 extrae; el Analista IA responde las cifras con consultas SQL fijas.",
-            "Categorías de gasto, proveedores unificados, facturas DTE de Hacienda y Excel.",
-            "PostgreSQL 16 con pgvector: datos estructurados y vectores en un solo motor.",
-            "Preguntas semánticas por RAG, citando la página exacta; las de agregación, por SQL.",
-          ],
-        },
-        outcome: {
-          lead: "Medido sobre 120 campos con etiquetas de referencia.",
-          points: [
-            "**93.3%** de exactitud cuando el sistema responde.",
-            "Apenas **1.7%** de fallos silenciosos.",
-            "**0.0045 USD** por documento.",
-            "El RAG solo sumó **$1,298.96**; con SQL, el total real es **$1,881.06**.",
-          ],
-        },
-      },
-      en: {
-        problem:
-          "A small business receives invoices in three formats and keys them in by hand; automating it is hard to finish because both OCR and model make mistakes silently.",
-        solution: {
-          lead: "An async pipeline on Celery and Redis where every field carries its confidence and provenance, and anything below the threshold goes to human review.",
-          points: [
-            "Claude Haiku 4.5 extracts; the AI analyst answers figures with fixed SQL queries.",
-            "Spending categories, merged vendors, Salvadoran DTE e-invoices and Excel export.",
-            "PostgreSQL 16 with pgvector: structured data and embeddings in a single engine.",
-            "Semantic questions go through RAG citing the exact page; aggregation questions, through SQL.",
-          ],
-        },
-        outcome: {
-          lead: "Measured across 120 fields against ground-truth labels.",
-          points: [
-            "**93.3%** accuracy when the system answers.",
-            "Just **1.7%** silent failures.",
-            "**0.0045 USD** per document.",
-            "RAG alone added up **$1,298.96**; with SQL, the real total is **$1,881.06**.",
           ],
         },
       },
