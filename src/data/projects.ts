@@ -71,6 +71,180 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  // Videos grabados del sitio en vivo; las pantallas del demo vienen del README del repo
+  {
+    slug: "hiremind-ai",
+    categories: ["ai", "fullstack"],
+    year: "2026",
+    updatedAt: "2026-12-09",
+    cover: "/projects/hiremind-portada.webp",
+    gallery: [
+      {
+        src: "/projects/hiremind-landing-poster.webp",
+        video: "/projects/hiremind-landing.mp4",
+        alt: {
+          es: "La portada y la entrevista de ejemplo, de la primera pregunta al veredicto",
+          en: "The home page and the sample interview, from the first question to the verdict",
+        },
+      },
+      {
+        src: "/projects/hiremind-sala-voz.webp",
+        alt: {
+          es: "La sala de voz: Lucía, el avatar 3D que conduce la ronda conductual",
+          en: "The voice room: Lucía, the 3D avatar who runs the behavioral round",
+        },
+      },
+      {
+        src: "/projects/hiremind-informe.webp",
+        alt: {
+          es: "El informe: puntaje ponderado por ronda y un veredicto dentro de la banda de ese puntaje",
+          en: "The report: a weighted score per round and a verdict inside that score's band",
+        },
+      },
+      {
+        src: "/projects/hiremind-etapas-poster.webp",
+        video: "/projects/hiremind-etapas.mp4",
+        alt: {
+          es: "Las cinco etapas de la entrevista: voz, reto, calificación, defensa e informe",
+          en: "The five stages of the interview: voice, challenge, grading, defense and report",
+        },
+      },
+      {
+        src: "/projects/hiremind-code-review.webp",
+        alt: {
+          es: "Code review con IA: cada dimensión de la rúbrica cita la línea de código que la respalda",
+          en: "AI code review: every rubric dimension cites the line of code behind it",
+        },
+      },
+      {
+        src: "/projects/hiremind-empleos-poster.webp",
+        video: "/projects/hiremind-empleos.mp4",
+        alt: {
+          es: "La página de empleos de cada empresa, con filtros y el proceso explicado paso a paso",
+          en: "Each company's careers page, with filters and the process explained step by step",
+        },
+      },
+      {
+        src: "/projects/hiremind-panel.webp",
+        alt: {
+          es: "El panel del reclutador, con avisos cuando un candidato avanza",
+          en: "The recruiter dashboard, with notifications when a candidate moves forward",
+        },
+      },
+      {
+        src: "/projects/hiremind-vacante.webp",
+        alt: {
+          es: "Una vacante pública: salario, modalidad, duración del proceso y aplicación en la misma página",
+          en: "A public job posting: salary, work mode, process length and the application on the same page",
+        },
+      },
+      {
+        src: "/projects/hiremind-movil.webp",
+        alt: {
+          es: "En el celular: portada, entrevista de ejemplo y página de empleos",
+          en: "On phones: home, sample interview and careers page",
+        },
+      },
+    ],
+    stack: [
+      "Next.js",
+      "NestJS",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Claude AI",
+      "Gemini Live",
+      "three.js",
+      "GitHub Actions",
+      "Google Cloud Run",
+      "Cloudflare R2",
+      "Vercel",
+    ],
+    repoUrl: "https://github.com/GerardoAmaya/hiremind",
+    liveUrl: "https://hiremind-gamaya.vercel.app",
+    extraLinks: [
+      {
+        href: "https://hiremind-gamaya.vercel.app/careers/techteam-solutions",
+        label: {
+          es: "Ver la página de empleos",
+          en: "See the careers page",
+        },
+      },
+    ],
+    featured: true,
+    i18n: {
+      es: {
+        title: "HireMind AI",
+        tagline:
+          "Entrevistas técnicas conducidas por IA de punta a punta: una ronda por voz con un avatar 3D, un reto real con tests ocultos, code review, defensa del propio código y un informe donde cada puntaje cita su evidencia.",
+        role: "Fullstack Software AI Engineer",
+        problem:
+          "Una entrevista técnica consume horas de gente senior y aun así termina en opiniones: cada entrevistador pregunta distinto, el reto se califica a ojo y el informe no dice de dónde salió cada nota. El reto era automatizar el proceso completo sin perder el rigor: que cada puntaje se pueda rastrear hasta una línea de código, un test o un minuto del audio, y que la decisión final siga siendo de una persona.",
+        solution:
+          "El reclutador crea la vacante con un asistente de 4 pasos y envía un link; el resto lo conduce la IA. Lucía, un avatar 3D, hace la ronda conductual voz a voz sobre Gemini Live, a través de un gateway WebSocket propio que protege la llave y el prompt, con subtítulos y un modo 2D si no hay WebGL. La evaluación se hace después, sobre la transcripción completa, y cada cita debe aparecer textual en ella. Para el reto de 1 hora, Claude genera 3 historias de usuario, los tests ocultos y una solución de referencia, y el reto solo se publica si los tests pasan con la referencia y fallan con la plantilla vacía. Una GitHub App crea el repo privado del candidato; los tests viven cifrados en R2 y corren en GitHub Actions, que firma el resultado. El code review de la IA tiene que apuntar a una línea real del diff: lo que no se puede verificar se descarta. Después otro avatar defiende el trabajo con el candidato y resalta en pantalla las líneas de las que habla. El informe da un puntaje ponderado y un veredicto que la IA solo puede elegir dentro de la banda de su puntaje; una persona decide al final y puede ajustarlo, con historial. El mismo motor califica puestos de QA, producto, RRHH, contabilidad y auditoría con un caso en Excel o un entregable escrito. Monorepo con Next.js 16, NestJS, Prisma 7 y PostgreSQL en Neon.",
+        outcome:
+          "En línea, en español e inglés: la web en Vercel, la API y la voz en Cloud Run. El demo abre una empresa de ejemplo con una entrevista completa ya calificada, sin registro, y cada empresa tiene su página de empleos con su marca. Es multiempresa: cada consulta pasa por row level security en PostgreSQL además del filtro de la aplicación. Cada PR corre una batería de 31 controles mapeados al OWASP Top 10 y al OWASP API Security Top 10 contra el stack real. Corre en capas gratuitas: lo único de pago por uso es la API de Claude, con tope mensual, cuotas por empresa y un cortacircuitos que pasa a un modelo de respaldo. El candidato da su consentimiento antes de que se grabe y puede borrar sus datos desde su propio link.",
+      },
+      en: {
+        title: "HireMind AI",
+        tagline:
+          "Technical interviews run by AI end to end: a voice round with a 3D avatar, a real challenge graded by hidden tests, code review, a defense of the candidate's own code and a report where every score cites its evidence.",
+        role: "Fullstack Software AI Engineer",
+        problem:
+          "A technical interview takes hours from senior people and still ends in opinions: every interviewer asks something different, the challenge is graded by eye and the report doesn't say where each score came from. The challenge was to automate the whole process without losing rigor: every score traceable to a line of code, a test or a minute of audio, with the final decision still made by a person.",
+        solution:
+          "The recruiter creates the job with a 4-step wizard and sends a link; the AI runs the rest. Lucía, a 3D avatar, holds the behavioral round voice to voice on Gemini Live, through a custom WebSocket gateway that protects the key and the prompt, with captions and a 2D mode when there is no WebGL. The evaluation happens afterwards, over the full transcript, and every quote must appear in it word for word. For the 1-hour challenge, Claude generates 3 user stories, the hidden tests and a reference solution, and the challenge is only published if the tests pass with the reference and fail with the empty template. A GitHub App creates the candidate's private repo; the tests live encrypted in R2 and run in GitHub Actions, which signs the result. The AI code review has to point to a real line of the diff: anything that can't be verified is dropped. Then another avatar defends the work with the candidate and highlights on screen the lines it is talking about. The report gives a weighted score and a verdict the AI can only pick inside its score's band; a person decides in the end and can adjust it, with history. The same engine grades QA, product, HR, accounting and audit roles with an Excel case or a written deliverable. A monorepo with Next.js 16, NestJS, Prisma 7 and PostgreSQL on Neon.",
+        outcome:
+          "Live, in Spanish and English: the web on Vercel, the API and voice on Cloud Run. The demo opens a sample company with a full interview already graded, no sign-up, and every company gets its own branded careers page. It is multi-tenant: every query goes through row level security in PostgreSQL on top of the application filter. Every PR runs a suite of 31 controls mapped to the OWASP Top 10 and the OWASP API Security Top 10 against the real stack. It runs on free tiers: the only pay-per-use piece is the Claude API, with a monthly cap, per-company quotas and a circuit breaker that falls back to another model. The candidate consents before anything is recorded and can delete their data from their own link.",
+      },
+    },
+    brief: {
+      es: {
+        problem:
+          "Una entrevista técnica gasta horas de gente senior y termina en opiniones: el informe no dice de dónde salió cada nota.",
+        solution: {
+          lead: "La IA conduce la entrevista completa, de la ronda por voz al informe, y cada puntaje cita su evidencia.",
+          points: [
+            "Ronda conductual voz a voz con un avatar 3D sobre Gemini Live.",
+            "Reto de **1 hora** con tests ocultos validados contra una solución de referencia.",
+            "Code review que debe citar una línea real del diff, o se descarta.",
+            "Veredicto dentro de la banda del puntaje; una persona decide al final.",
+          ],
+        },
+        outcome: {
+          lead: "En línea en Vercel y Cloud Run, en español e inglés, con un demo que no pide registro.",
+          points: [
+            "**31** controles mapeados a OWASP corren en cada PR contra el stack real.",
+            "Multiempresa: row level security en PostgreSQL además del filtro de la aplicación.",
+            "Corre en capas gratuitas; el gasto en Claude tiene tope mensual y cortacircuitos.",
+            "El mismo motor califica QA, producto, RRHH, contabilidad y auditoría.",
+          ],
+        },
+      },
+      en: {
+        problem:
+          "A technical interview takes hours from senior people and ends in opinions: the report doesn't say where each score came from.",
+        solution: {
+          lead: "The AI runs the whole interview, from the voice round to the report, and every score cites its evidence.",
+          points: [
+            "A voice-to-voice behavioral round with a 3D avatar on Gemini Live.",
+            "A **1-hour** challenge with hidden tests validated against a reference solution.",
+            "A code review that must cite a real diff line, or it is dropped.",
+            "A verdict inside the score's band; a person decides in the end.",
+          ],
+        },
+        outcome: {
+          lead: "Live on Vercel and Cloud Run, in Spanish and English, with a demo that needs no sign-up.",
+          points: [
+            "**31** controls mapped to OWASP run on every PR against the real stack.",
+            "Multi-tenant: row level security in PostgreSQL on top of the application filter.",
+            "Runs on free tiers; Claude spend has a monthly cap and a circuit breaker.",
+            "The same engine grades QA, product, HR, accounting and audit roles.",
+          ],
+        },
+      },
+    },
+  },
   {
     slug: "dental-care-ai",
     categories: ["ai", "fullstack"],
